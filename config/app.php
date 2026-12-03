@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Universal Training Institute'),
+    'name' => env('APP_NAME', '999 lia College'),
 
     /*
     |--------------------------------------------------------------------------

@@ -136,7 +136,7 @@ class CheckEligibilityController extends Controller
                     $message
                         ->to('mannan.hbdservices@gmail.com')
                         ->subject(
-                            'New Eligibility Application - Universal Training Institute'
+                            'New Eligibility Application - 999 lia College'
                         );
                 }
             );

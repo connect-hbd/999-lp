@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title ?? 'Dashboard' }} | Universal Training Institute </title>
+    <title>{{ $title ?? 'Dashboard' }} | 999 lia College </title>
     <link rel="shortcut icon" href="{{asset('favicon.ico')}}">
 
     <!-- Scripts -->

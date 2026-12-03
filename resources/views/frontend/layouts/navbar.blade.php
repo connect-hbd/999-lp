@@ -6,7 +6,7 @@
          <div class="flex justify-between items-center h-18 md:h-20">     
              <div class="p-1.5 flex items-center gap-2">
                  <a href="/" class="flex items-center gap-3 group font-semibold">
-                     <img src="{{ asset('images/logo.webp') }}" alt="Universal Training Institute" class="h-10 w-auto"
+                     <img src="{{ asset('images/logo.webp') }}" alt="999 lia College" class="h-10 w-auto"
                          width="123" height="114">
                  </a>
              </div>            

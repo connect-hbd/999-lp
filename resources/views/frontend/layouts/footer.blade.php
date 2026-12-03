@@ -5,15 +5,15 @@
                 <div class="lg:col-span-2 flex flex-col gap-4">
                     <div class="flex items-center gap-2">
                        <a href="/" class="flex items-center gap-3 group font-semibold">
-                        <img src="{{ asset('site-logo.png') }}"  alt="Universal Training Institute" class="h-10 w-auto" width="123" height="114">
+                        <img src="{{ asset('site-logo.png') }}"  alt="999 lia College" class="h-10 w-auto" width="123" height="114">
                         <div class="leading-tight">
-                            <div class="text-white text-lg">Universal Training</div>
+                            <div class="text-white text-lg">999 lia College</div>
                             <div class="text-[10px] uppercase tracking-[0.25em] text-white">Institute</div>
                         </div>
                     </a>
                     </div>
                     <p class="text-sm text-[#a5adb1] max-w-md leading-relaxed">
-                        Universal Training Institute delivers accredited vocational training and pathway programs with
+                        999 lia College delivers accredited vocational training and pathway programs with
                         rigorous academic integrity, hands-on workshop learning, and high-employability outcomes.
                     </p>
                     <div class="flex flex-wrap gap-2 pt-1">
@@ -75,7 +75,7 @@
             </div>
             <div
                 class="pt-6 flex flex-col md:flex-row items-center justify-between gap-4  text-xs text-[#a5adb1]">
-                <p>© 2025 Universal Training Institute (UTI) Pty Ltd. All Rights Reserved. National Provider No: 45975 |
+                <p>© 2025 999 lia College (UTI) Pty Ltd. All Rights Reserved. National Provider No: 45975 |
                     CRICOS: 04111E.</p>
                 <div class="flex items-center gap-4 uppercase">
                     <a class="hover:text-white transition-colors" href="#">Privacy Policy</a>

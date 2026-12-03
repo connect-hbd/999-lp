@@ -34,7 +34,7 @@
       </div>
       <!-- Footer -->
       <p class="absolute text-sm text-center text-gray-500 -translate-x-1/2 bottom-6 left-1/2 dark:text-gray-400">
-          &copy; {{ $currentYear }} - Universal Training Institute
+          &copy; {{ $currentYear }} - 999 lia College
       </p>
   </div>
 @endsection
