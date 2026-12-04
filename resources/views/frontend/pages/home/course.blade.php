@@ -77,7 +77,9 @@
                              <span
                                  class="text-3xl font-extrabold text-brand-600">${{ number_format($course['offer_price']) }}</span>
                          </div>
-                         <button type="button" 
+                         <button type="button"
+                             data-course="{{ $course['full_title'] }}"
+                             @click="selectedCourse = $event.currentTarget.dataset.course; bookingOpen = true"
                              class="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition
                                 {{ $course['featured']
                                     ? 'bg-gradient-to-r from-secondary-500 to-secondary-600 text-brand-950 shadow-md hover:from-secondary-400 hover:to-secondary-500'
@@ -96,9 +98,9 @@
 
             <form action="{{ route('contact.store') }}" method="POST" class="space-y-5">
                 @csrf
-                <input type="text" name="course" x-model="selectedCourse" hidden>
+                <input type="text" name="course"  hidden>
 
-                {{-- Close Button --}}
+                {{-- Close Button --}} 
 
                 {{-- Form Header --}}
                 <div class="mb-6 border-b border-neutral-200 pb-4">
@@ -166,7 +168,7 @@
 
                 {{-- Submit Button --}}
                 <button type="submit"
-                    class="w-full rounded-xl bg-gradient-to-r from-brand-600 to-accent-two-600 px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-brand-600/25 transition-all duration-200 hover:from-brand-700 hover:to-accent-two-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 active:scale-[0.99]">
+                    class="mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-secondary-500 via-secondary-400 to-secondary-600 px-6 py-3.5 text-base font-extrabold text-brand-950 shadow-lg shadow-secondary-500/25 transition hover:from-secondary-400 hover:to-secondary-500 focus:ring-4 focus:ring-secondary-400/40 focus:outline-none">
                     Start Your Journey
                 </button>
 

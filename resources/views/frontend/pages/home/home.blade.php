@@ -116,7 +116,7 @@
         hours: '00',
         mins: '00',
         secs: '00',
-        selectedCourse: '',
+        selectedCourse: @js(old('course', $courses[0]['full_title'] ?? '')),
         timer: null,
         chooseCourse(course = '') {
             this.selectedCourse = course;
@@ -650,12 +650,14 @@
 
             <form action="{{ route('contact.store') }}" method="POST" class="space-y-5">
                 @csrf
+                <input type="hidden" name="course" x-model="selectedCourse">
 
                 {{-- Form Header --}}
                 <div class="mb-6 border-b border-neutral-200 pb-4">
                     <h3 class="text-xl font-extrabold text-secondary-500">
                        Start Your RPL Journey
                     </h3>
+                    <p class="mt-1 text-sm font-semibold text-brand-700" x-text="selectedCourse"></p>
                     <p class="mt-1 text-xs font-medium text-brand-600">
                         Fill out the form below and we will reach out within 24 hours.
                     </p>
@@ -714,25 +716,9 @@
                     @enderror
                 </div>
 
-                {{-- Course Selection --}}
-                <div>
-                    <label for="course" class="block text-sm font-semibold text-neutral-700">Course of
-                        interest</label>
-                    <div class="relative mt-1.5">
-                        <select id="course" name="course" x-model="selectedCourse" required
-                            class="block w-full appearance-none rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-10 pl-10 text-sm text-neutral-900 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
-                            <option value="">Select a course</option>
-                            @foreach ($courses as $course)
-                                <option value="{{ $course['full_title'] }}">{{ $course['full_title'] }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-
                 {{-- Submit Button --}}
                 <button type="submit"
-                    class="w-full rounded-xl bg-gradient-to-r from-brand-600 to-accent-two-600 px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-brand-600/25 transition-all duration-200 hover:from-brand-700 hover:to-accent-two-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 active:scale-[0.99]">
+                    class="mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-secondary-500 via-secondary-400 to-secondary-600 px-6 py-3.5 text-base font-extrabold text-brand-950 shadow-lg shadow-secondary-500/25 transition hover:from-secondary-400 hover:to-secondary-500 focus:ring-4 focus:ring-secondary-400/40 focus:outline-none">
                     Start Your Journey
                 </button>
 
