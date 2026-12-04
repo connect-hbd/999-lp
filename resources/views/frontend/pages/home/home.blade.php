@@ -321,7 +321,7 @@
                                                 </span>
                                                 <input id="phone" name="phone" type="tel"
                                                     value="{{ old('phone') }}" required autocomplete="tel"
-                                                    placeholder="04XX XXX XXX"
+                                                    placeholder="0468 092 898"
                                                     class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                                             </div>
                                         </div>
@@ -420,7 +420,7 @@
         {{-- ===================== QUALIFICATIONS ===================== --}}
         @include('frontend.pages.home.course')
 
-        {{-- @include('frontend.pages.home.review') --}}
+        @include('frontend.pages.home.review')
 
         {{-- ===================== HOW RPL WORKS ===================== --}}
         <section
@@ -563,7 +563,7 @@
                     Don’t Miss Your Christmas Offer
                 </h2>
                 <p class="mt-3 text-sm sm:text-base text-brand-100 md:text-lg">
-                    Start the new year with a qualification. $999 per course, ending 31 December 2026 at 12:00am AEDT.
+                    Start the new year with a qualification. $999 per course, ending 31 December 2026, 12:00 AM (Sydney time).
                 </p>
 
 
