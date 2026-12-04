@@ -111,7 +111,7 @@
     @endphp
 
     <main x-data="{
-        bookingOpen: false
+        bookingOpen: false,
         days: '00',
         hours: '00',
         mins: '00',
@@ -315,7 +315,8 @@
                                     Free, no-obligation. We’ll call you within one business day.
                                 </p>
 
-                                <form class="mt-6 space-y-4">
+                                <form class="mt-6 space-y-4" action="{{ route('contact.store') }}" method="POST">
+                                    @csrf
                                     <div>
                                         <label for="name" class="block text-sm font-semibold text-neutral-700">Full
                                             name</label>
@@ -324,7 +325,7 @@
                                                 class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
                                                 <iconify-icon icon="lucide:user" class="text-base"></iconify-icon>
                                             </span>
-                                            <input id="name" type="text" required autocomplete="name"
+                                            <input id="name" name="name" type="text" value="{{ old('name') }}" required autocomplete="name"
                                                 placeholder="Your full name"
                                                 class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                                         </div>
@@ -339,7 +340,7 @@
                                                     class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
                                                     <iconify-icon icon="lucide:phone" class="text-base"></iconify-icon>
                                                 </span>
-                                                <input id="phone" type="tel" required autocomplete="tel"
+                                                <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" required autocomplete="tel"
                                                     placeholder="04XX XXX XXX"
                                                     class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                                             </div>
@@ -352,7 +353,7 @@
                                                     class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
                                                     <iconify-icon icon="lucide:mail" class="text-base"></iconify-icon>
                                                 </span>
-                                                <input id="email" type="email" required autocomplete="email"
+                                                <input id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email"
                                                     placeholder="you@example.com"
                                                     class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                                             </div>
@@ -433,101 +434,7 @@
         </section>
 
         {{-- ===================== QUALIFICATIONS ===================== --}}
-        <section class="py-12 sm:py-16 lg:py-20">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-                <div class="mx-auto max-w-3xl text-center">
-                    <span
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold tracking-wider text-brand-600 uppercase">
-                        <iconify-icon icon="lucide:award" class="text-sm text-secondary-600"></iconify-icon>
-                        <span>RPL Qualifications</span>
-                    </span>
-                    <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 md:text-4xl">
-                        Choose Your Qualification
-                    </h2>
-                    <p class="mt-3 text-base text-neutral-600 sm:text-lg">
-                        Every course is just $999 this Christmas, with no hidden extras on the assessment price.
-                    </p>
-                </div>
-
-                <div class="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-                    @foreach ($courses as $index => $course)
-                        <div class="offer-animate-up offer-card-hover relative flex min-w-0 flex-col justify-between rounded-2xl border bg-white p-4 shadow-sm sm:p-6 lg:p-7
-                        {{ $course['featured']
-                            ? 'border-2 border-secondary-500 bg-gradient-to-b from-secondary-25 to-white shadow-xl'
-                            : 'border-neutral-200 hover:border-' . $course['accent'] . '-400 hover:shadow-xl' }}"
-                            style="animation-delay: {{ 0.1 + $index * 0.1 }}s">
-                            @if ($course['featured'])
-                                <div
-                                    class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-orange-500 to-secondary-500 px-4 py-1 text-xs font-extrabold tracking-wide text-white uppercase shadow">
-                                    Save ${{ $course['save'] }}
-                                </div>
-                            @endif
-
-                            <div>
-                                <div class="flex items-center justify-between gap-2">
-                                    <span
-                                        class="rounded-lg bg-{{ $course['badge_color'] }}-50 px-3 py-1 text-xs font-bold tracking-wide text-{{ $course['badge_color'] }}-700
-                                    {{ $course['featured'] ? 'bg-secondary-100 text-secondary-900' : '' }}">
-                                        {{ $course['code'] }}
-                                    </span>
-                                    @if (!$course['featured'])
-                                        <span
-                                            class="rounded-full bg-success-50 px-3 py-1 text-xs font-bold text-success-700">
-                                            Save ${{ $course['save'] }}
-                                        </span>
-                                    @else
-                                        <span
-                                            class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">
-                                            Biggest Saving
-                                        </span>
-                                    @endif
-                                </div>
-
-                                <h3 class="mt-4 text-lg font-bold text-neutral-900 sm:text-xl">
-                                    {{ $course['title'] }}
-                                </h3>
-                                <p class="mt-2 text-sm leading-relaxed text-neutral-600">
-                                    {{ $course['description'] }}
-                                </p>
-
-                                <div
-                                    class="my-4 border-t {{ $course['featured'] ? 'border-secondary-200' : 'border-neutral-100' }}">
-                                </div>
-
-                                <ul class="space-y-2.5 text-sm font-medium text-neutral-700">
-                                    @foreach ($course['roles'] as $role)
-                                        <li class="flex items-center gap-2.5">
-                                            <iconify-icon icon="lucide:check-circle-2"
-                                                class="text-base {{ $course['featured'] ? 'text-secondary-700' : 'text-' . $course['accent'] . '-600' }}"></iconify-icon>
-                                            <span>{{ $role }}</span>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-
-                            <div
-                                class="mt-6 border-t {{ $course['featured'] ? 'border-secondary-200' : 'border-neutral-100' }} pt-6">
-                                <div class="flex items-baseline gap-2.5">
-                                    <span
-                                        class="text-sm font-medium text-neutral-400 line-through">${{ number_format($course['regular_price']) }}</span>
-                                    <span
-                                        class="text-3xl font-extrabold text-brand-600">${{ number_format($course['offer_price']) }}</span>
-                                </div>
-                                <button type="button" @click="chooseCourse(@js($course['full_title']))"
-                                    class="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition
-                                {{ $course['featured']
-                                    ? 'bg-gradient-to-r from-secondary-500 to-secondary-600 text-brand-950 shadow-md hover:from-secondary-400 hover:to-secondary-500'
-                                    : 'bg-brand-500 text-white hover:bg-brand-600' }}">
-                                    <span>Enquire Now</span>
-                                    <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
-                                </button>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
+       @include('frontend.pages.home.course')
 
         {{-- @include('frontend.pages.home.review') --}}
 
@@ -747,7 +654,7 @@
                 {{-- Form Header --}}
                 <div class="mb-6 border-b border-neutral-200 pb-4">
                     <h3 class="text-xl font-extrabold text-secondary-500">
-                        Begin Your IELTS &amp; PTE Success Journey
+                       Start Your RPL Journey
                     </h3>
                     <p class="mt-1 text-xs font-medium text-brand-600">
                         Fill out the form below and we will reach out within 24 hours.
@@ -838,5 +745,28 @@
                 </p>
             </form>
         </x-ui.modal>
+
+        @if (session('success'))
+            <div x-data="{ showModal: true }" x-show="showModal" x-transition
+                @keydown.escape.window="showModal = false"
+                class="fixed inset-0 z-[100000] flex items-center justify-center bg-black/50 p-4"
+                style="display: none" role="dialog" aria-modal="true" aria-labelledby="form-success-title">
+                <div @click.away="showModal = false"
+                    class="flex w-full max-w-md flex-col items-center justify-center rounded-2xl bg-white p-8 text-center shadow-xl">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
+                        <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" stroke-width="2.5"
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <h3 id="form-success-title" class="mb-2 text-xl font-bold text-neutral-900">Success!</h3>
+                    <p class="mb-6 text-neutral-600">{{ session('success') }}</p>
+                    <button type="button" @click="showModal = false"
+                        class="rounded-lg bg-brand-600 px-6 py-2 text-sm font-medium text-white hover:bg-brand-700">
+                        Close
+                    </button>
+                </div>
+            </div>
+        @endif
     </main>
 @endsection
