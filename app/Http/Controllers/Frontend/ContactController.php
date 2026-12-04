@@ -96,8 +96,8 @@ public function store(Request $request)
             "Course: {$contact->course}\n",
             function ($message) {
                 $message
-                    ->to('mannan.hbdservices@gmail.com')
-                    ->subject('New Enrollment Inquiry - Nubex College');
+                    ->to('sadman@liacollege.edu.au')
+                    ->subject('New Enrollment Inquiry - Christmas Offer – Community Services Qualifications via RPL – $999');
             }
         );
     } catch (Throwable $e) {
