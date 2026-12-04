@@ -110,8 +110,8 @@
         ];
     @endphp
 
-    <main  x-data="{
-    bookingOpen: false 
+    <main x-data="{
+        bookingOpen: false
         days: '00',
         hours: '00',
         mins: '00',
@@ -739,123 +739,104 @@
             </div>
         </section>
 
-  <x-ui.modal x-model="bookingOpen" :is-open="$errors->any()" class="max-w-xl p-6 sm:p-8">
+        <x-ui.modal x-model="bookingOpen" :is-open="$errors->any()" class="max-w-xl p-6 sm:p-8">
 
-        <form action="{{ route('contact.store') }}" method="POST" class="space-y-5">
-            @csrf
+            <form action="{{ route('contact.store') }}" method="POST" class="space-y-5">
+                @csrf
 
-            {{-- Form Header --}}
-            <div class="mb-6 border-b border-neutral-200 pb-4">
-                <h3 class="text-xl font-extrabold text-secondary-500">
-                    Begin Your IELTS &amp; PTE Success Journey
-                </h3>
-                <p class="mt-1 text-xs font-medium text-brand-600">
-                    Fill out the form below and we will reach out within 24 hours.
+                {{-- Form Header --}}
+                <div class="mb-6 border-b border-neutral-200 pb-4">
+                    <h3 class="text-xl font-extrabold text-secondary-500">
+                        Begin Your IELTS &amp; PTE Success Journey
+                    </h3>
+                    <p class="mt-1 text-xs font-medium text-brand-600">
+                        Fill out the form below and we will reach out within 24 hours.
+                    </p>
+                </div>
+
+                {{-- Name & Email --}}
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                    {{-- Full Name --}}
+                    <div>
+                        <label for="name"
+                            class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
+                            Full Name <span class="text-red-500">*</span>
+                        </label>
+
+                        <input type="text" id="name" name="name" value="{{ old('name') }}"
+                            autocomplete="name" placeholder="John Doe" required
+                            class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
+
+                        @error('name')
+                            <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Email --}}
+                    <div>
+                        <label for="email"
+                            class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
+                            Email Address <span class="text-red-500">*</span>
+                        </label>
+
+                        <input type="email" id="email" name="email" value="{{ old('email') }}"
+                            autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false"
+                            placeholder="john@example.com" required
+                            class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
+
+                        @error('email')
+                            <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
+                {{-- Phone Number --}}
+                <div>
+                    <label for="phone"
+                        class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
+                        Phone Number <span class="text-red-500">*</span>
+                    </label>
+
+                    <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" autocomplete="tel"
+                        placeholder="+880 1978-855506" required
+                        class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
+
+                    @error('phone')
+                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- Course Selection --}}
+                <div>
+                    <label for="course" class="block text-sm font-semibold text-neutral-700">Course of
+                        interest</label>
+                    <div class="relative mt-1.5">
+                        <select id="course" name="course" x-model="selectedCourse" required
+                            class="block w-full appearance-none rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-10 pl-10 text-sm text-neutral-900 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
+                            <option value="">Select a course</option>
+                            @foreach ($courses as $course)
+                                <option value="{{ $course['full_title'] }}">{{ $course['full_title'] }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+
+                {{-- Submit Button --}}
+                <button type="submit"
+                    class="w-full rounded-xl bg-gradient-to-r from-brand-600 to-accent-two-600 px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-brand-600/25 transition-all duration-200 hover:from-brand-700 hover:to-accent-two-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 active:scale-[0.99]">
+                    Start Your Journey
+                </button>
+
+                {{-- Security Notice --}}
+                <p class="flex items-center justify-center gap-1.5 text-center text-xs text-neutral-500">
+                    <span class="material-symbols-outlined !text-sm text-accent-one-600">
+                        lock
+                    </span>
+                    Your information is 100% secure with us.
                 </p>
-            </div>
-
-            {{-- Name & Email --}}
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-
-                {{-- Full Name --}}
-                <div>
-                    <label for="name"
-                        class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
-                        Full Name <span class="text-red-500">*</span>
-                    </label>
-
-                    <input type="text" id="name" name="name" value="{{ old('name') }}"
-                        autocomplete="name" placeholder="John Doe" required
-                        class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
-
-                    @error('name')
-                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                {{-- Email --}}
-                <div>
-                    <label for="email"
-                        class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
-                        Email Address <span class="text-red-500">*</span>
-                    </label>
-
-                    <input type="email" id="email" name="email" value="{{ old('email') }}"
-                        autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false"
-                        placeholder="john@example.com" required
-                        class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
-
-                    @error('email')
-                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-
-            {{-- Phone Number --}}
-            <div>
-                <label for="phone"
-                    class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
-                    Phone Number <span class="text-red-500">*</span>
-                </label>
-
-                <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" autocomplete="tel"
-                    placeholder="+880 1978-855506" required
-                    class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
-
-                @error('phone')
-                    <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
-                @enderror
-            </div>
-
-            {{-- Course Selection --}}
-            <div>
-                <label for="course"
-                    class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
-                    Select Program
-                </label>
-
-                <select id="course" name="course"
-                    class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
-                    <option value="" disabled {{ old('course') ? '' : 'selected' }}>
-                        Select your course interest
-                    </option>
-
-                    <option value="ielts" @selected(old('course') === 'ielts')>
-                        IELTS Preparation
-                    </option>
-
-                    <option value="pte" @selected(old('course') === 'pte')>
-                        PTE Preparation
-                    </option>
-
-                    <option value="speaking" @selected(old('course') === 'speaking')>
-                        Speaking English
-                    </option>
-
-                    <option value="writing_grammar" @selected(old('course') === 'writing_grammar')>
-                        Writing &amp; Grammar
-                    </option>
-                </select>
-
-                @error('course')
-                    <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
-                @enderror
-            </div>
-
-            {{-- Submit Button --}}
-            <button type="submit"
-                class="w-full rounded-xl bg-gradient-to-r from-brand-600 to-accent-two-600 px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-brand-600/25 transition-all duration-200 hover:from-brand-700 hover:to-accent-two-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 active:scale-[0.99]">
-                Start Your Journey
-            </button>
-
-            {{-- Security Notice --}}
-            <p class="flex items-center justify-center gap-1.5 text-center text-xs text-neutral-500">
-                <span class="material-symbols-outlined !text-sm text-accent-one-600">
-                    lock
-                </span>
-                Your information is 100% secure with us.
-            </p>
-        </form>
-    </x-ui.modal>
+            </form>
+        </x-ui.modal>
     </main>
 @endsection

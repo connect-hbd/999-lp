@@ -96,6 +96,29 @@
     </script>
 </head>
 <body class="min-h-screen flex flex-col">
+
+        @if (session('success'))
+        <div x-data="{ showModal: true }" x-show="showModal" x-transition
+            @keydown.escape.window="showModal = false"
+            class="fixed inset-0 z-[100000] flex items-center justify-center bg-black/50 p-4"
+            style="display: none" role="dialog" aria-modal="true" aria-labelledby="form-success-title">
+            <div @click.away="showModal = false"
+                class="flex w-full max-w-md flex-col items-center justify-center rounded-2xl bg-white p-8 text-center shadow-xl">
+                <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
+                    <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" stroke-width="2.5"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 id="form-success-title" class="mb-2 text-xl font-bold text-neutral-900">Success!</h3>
+                <p class="mb-6 text-neutral-600">{{ session('success') }}</p>
+                <button type="button" @click="showModal = false"
+                    class="rounded-lg bg-brand-600 px-6 py-2 text-sm font-medium text-white hover:bg-brand-700">
+                    Close
+                </button>
+            </div>
+        </div>
+    @endif
     
     @include('frontend.layouts.navbar')
 
