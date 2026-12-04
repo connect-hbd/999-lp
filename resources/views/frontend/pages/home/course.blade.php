@@ -106,10 +106,10 @@
                 {{-- Form Header --}}
                 <div class="mb-6 border-b border-neutral-200 pb-4">
                     <h3 class="text-xl font-extrabold text-secondary-500">
-                       Start Your RPL Journey
+                       You are enquiring about
                     </h3>
                     <p class="mt-1 text-xs font-medium text-brand-600">
-                        Fill out the form below and we will reach out within 24 hours.
+                       <span x-text="selectedCourse"></span>
                     </p>
                 </div>
 
