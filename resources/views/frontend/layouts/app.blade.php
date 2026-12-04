@@ -101,7 +101,7 @@
     @include('frontend.layouts.navbar')
 
     <main class="grow">
-       <div class="pt-18 md:pt-20 pb-0">
+       <div class="pt-16 md:pt-20 pb-0">
          @yield('content')
        </div>
     </main>

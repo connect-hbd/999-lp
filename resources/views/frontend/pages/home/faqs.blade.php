@@ -64,7 +64,7 @@
 @endphp
 
 
-<section id="faq" class="bg-slate-50 py-16 sm:py-20 lg:py-24">
+<section id="faq" class="bg-white py-12 sm:py-16 lg:py-20">
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -75,12 +75,12 @@
                 Frequently Asked Questions
             </span>
 
-            <h2 class="mt-5 text-3xl font-black leading-tight tracking-tight text-brand-950 sm:text-4xl">
+            <h2 class="mt-2 text-2xl sm:text-3xl font-black leading-tight tracking-tight text-brand-950 md:text-4xl">
                 Everything You Need
                 <span class="text-secondary-600">To Know</span>
             </h2>
 
-            <p class="mt-4 text-sm leading-6 text-slate-500 sm:text-base">
+            <p class="mt-3 text-sm leading-6 text-slate-500 sm:text-base">
                 Quick answers to the most common questions.
             </p>
 

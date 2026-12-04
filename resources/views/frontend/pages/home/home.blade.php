@@ -117,7 +117,7 @@
         hours: '00',
         mins: '00',
         secs: '00',
-        selectedCourse: @js(old('course', $courses[0]['full_title'] ?? '')),
+        selectedCourse: @js(old('course', '')),
         timer: null,
         chooseCourse(course = '') {
             this.selectedCourse = course;
@@ -350,7 +350,7 @@
                                                     class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
                                                     <iconify-icon icon="lucide:phone" class="text-base"></iconify-icon>
                                                 </span>
-                                                <input id="phone" name="phone" type="tel"
+                                                <input id="phone" name="phone" type="tel" inputmode="numeric"
                                                     value="{{ old('phone') }}" required autocomplete="tel"
                                                     placeholder="0468 092 898"
                                                     class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
@@ -375,9 +375,8 @@
 
 
                                     <div>
-                                        <label for="course" class="block text-sm font-semibold text-neutral-700">Course
-                                            of
-                                            interest</label>
+                                        <label for="course" class="block text-sm font-semibold text-neutral-700">Course of
+                                            interest <span class="text-red-500">*</span></label>
                                         <div class="relative mt-1.5">
                                             <span
                                                 class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
@@ -385,7 +384,7 @@
                                             </span>
                                             <select id="course" name="course" x-model="selectedCourse" required
                                                 class="block w-full appearance-none rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-10 pl-10 text-sm text-neutral-900 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
-                                                <option value="" selected >Select a course</option>
+                                                <option value="">Select a course</option>
                                                 @foreach ($courses as $course)
                                                     <option value="{{ $course['full_title'] }}">{{ $course['full_title'] }}
                                                     </option>
@@ -478,7 +477,7 @@
                             style="animation-delay: {{ 0.1 + $index * 0.08 }}s">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl {{ $step['bg'] }} {{ $step['icon_color'] }}">
+                                    class="flex h-10 w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-xl {{ $step['bg'] }} {{ $step['icon_color'] }}">
                                     <iconify-icon icon="lucide:{{ $step['icon'] }}" class="text-xl"></iconify-icon>
                                 </div>
                                 <h3 class="text-lg font-bold text-neutral-900">{{ $step['title'] }}</h3>
@@ -549,7 +548,7 @@
         </section>
 
         {{-- ===================== CAREER PATHWAYS ===================== --}}
-        <section class="bg-neutral-50 py-12 sm:py-16">
+        <section class="pb-12 sm:pb-16 md:pb-20">
             <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
                 <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 md:text-4xl">
                     Where This Can Take You
@@ -635,14 +634,10 @@
 
                 <div>
                     <label for="course" class="block text-sm font-semibold text-neutral-700">Course of
-                        interest</label>
+                        interest <span class="text-red-500">*</span></label>
                     <div class="relative mt-1.5">
-                        <span
-                            class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
-                            <iconify-icon icon="lucide:graduation-cap" class="text-base"></iconify-icon>
-                        </span>
                         <select id="offer_course" name="course" x-model="selectedCourse" required
-                            class="block w-full appearance-none rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-10 pl-10 text-sm text-neutral-900 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
+                            class="block w-full appearance-none rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-10 text-sm text-neutral-900 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
                             <option value="">Select a course</option>
                             @foreach ($courses as $course)
                                 <option value="{{ $course['full_title'] }}">{{ $course['full_title'] }}

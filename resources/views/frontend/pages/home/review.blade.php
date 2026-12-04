@@ -134,7 +134,7 @@
         this.$nextTick(() => initSlider());
     }
 }"
-    class="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-brand-50 py-16 md:py-20">
+    class="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-brand-50 py-12 sm:py-16 md:py-20">
     <div class="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-brand-200/30 blur-3xl"></div>
 
     <div class="pointer-events-none absolute -bottom-24 right-1/4 h-80 w-80 rounded-full bg-brand-200/30 blur-3xl"></div>
@@ -150,12 +150,12 @@
                 Student Testimonials
             </span>
 
-            <h2 class="mt-5 text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 md:text-4xl">
+            <h2 class="my-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 md:text-4xl">
                 Loved by Our
                 <span class="text-brand-600">Students</span>
             </h2>
 
-            <p class="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
+            <p class="text-base leading-relaxed text-slate-600 md:text-lg">
                 Real stories from people who turned their experience into a
                 qualification.
             </p>
