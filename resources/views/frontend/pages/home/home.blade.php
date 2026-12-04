@@ -14,7 +14,7 @@
                 'roles' => ['Aged Care Worker', 'Disability Support Worker', 'Home Care Assistant'],
                 'badge_color' => 'blue-light',
                 'accent' => 'blue-light',
-                'featured' => false,
+                'featured' => true,
             ],
             [
                 'code' => 'CHC43015',
@@ -27,7 +27,7 @@
                 'roles' => ['Senior Care Worker', 'Team Leader', 'Care Coordinator'],
                 'badge_color' => 'brand',
                 'accent' => 'brand',
-                'featured' => false,
+                'featured' => true,
             ],
             [
                 'code' => 'CHC52025',
@@ -126,28 +126,48 @@
         },
         init() {
             const targetDate = new Date('2026-12-31T00:00:00+11:00').getTime();
+    
             const tick = () => {
-                const diff = targetDate - new Date().getTime();
+                // Current time in milliseconds (UTC-based timestamp)
+                const now = Date.now();
+    
+                const diff = targetDate - now;
+    
                 if (diff <= 0) {
                     this.days = '00';
                     this.hours = '00';
                     this.mins = '00';
                     this.secs = '00';
+                    clearInterval(this.timer);
                     return;
                 }
-                this.days = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
-                this.hours = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
-                this.mins = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
-                this.secs = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+    
+                this.days = String(
+                    Math.floor(diff / (1000 * 60 * 60 * 24))
+                ).padStart(2, '0');
+    
+                this.hours = String(
+                    Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
+                ).padStart(2, '0');
+    
+                this.mins = String(
+                    Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
+                ).padStart(2, '0');
+    
+                this.secs = String(
+                    Math.floor((diff % (1000 * 60)) / 1000)
+                ).padStart(2, '0');
             };
+    
             tick();
+    
             this.timer = setInterval(tick, 1000);
         },
         destroy() {
             if (this.timer) clearInterval(this.timer);
         }
     }"
-        class="offer-page overflow-x-hidden bg-neutral-25 text-neutral-800 antialiased selection:bg-secondary-400 selection:text-brand-950">
+        class=" bg-neutral-25 text-neutral-800 antialiased selection:bg-secondary-400 selection:text-brand-950">
 
 
         {{-- ===================== HERO ===================== --}}
@@ -225,75 +245,33 @@
                         <div class="mt-6 w-full sm:mt-9">
 
                             {{-- Countdown Timer --}}
-                            <div class="grid w-full max-w-md grid-cols-4 gap-1.5 sm:gap-3" aria-live="off">
-
-                                {{-- Days --}}
-                                <div
-                                    class="offer-timer-cell flex min-w-0 flex-col items-center justify-center rounded-xl border border-secondary-400/30 bg-brand-900/80 px-1.5 py-3 shadow-lg sm:rounded-2xl sm:px-3 sm:py-4">
-                                    <span x-text="days"
-                                        class="text-xl font-extrabold leading-none tracking-tight text-secondary-400 sm:text-3xl">00</span>
-                                    <span
-                                        class="mt-2 text-[9px] font-semibold uppercase tracking-wider text-brand-200 sm:text-xs">
-                                        Days
-                                    </span>
-                                </div>
-
-                                {{-- Hours --}}
-                                <div
-                                    class="offer-timer-cell flex min-w-0 flex-col items-center justify-center rounded-xl border border-secondary-400/30 bg-brand-900/80 px-1.5 py-3 shadow-lg sm:rounded-2xl sm:px-3 sm:py-4">
-                                    <span x-text="hours"
-                                        class="text-xl font-extrabold leading-none tracking-tight text-secondary-400 sm:text-3xl">00</span>
-                                    <span
-                                        class="mt-2 text-[9px] font-semibold uppercase tracking-wider text-brand-200 sm:text-xs">
-                                        Hours
-                                    </span>
-                                </div>
-
-                                {{-- Minutes --}}
-                                <div
-                                    class="offer-timer-cell flex min-w-0 flex-col items-center justify-center rounded-xl border border-secondary-400/30 bg-brand-900/80 px-1.5 py-3 shadow-lg sm:rounded-2xl sm:px-3 sm:py-4">
-                                    <span x-text="mins"
-                                        class="text-xl font-extrabold leading-none tracking-tight text-secondary-400 sm:text-3xl">00</span>
-                                    <span
-                                        class="mt-2 text-[9px] font-semibold uppercase tracking-wider text-brand-200 sm:text-xs">
-                                        Mins
-                                    </span>
-                                </div>
-
-                                {{-- Seconds --}}
-                                <div
-                                    class="offer-timer-cell flex min-w-0 flex-col items-center justify-center rounded-xl border border-secondary-400/30 bg-brand-900/80 px-1.5 py-3 shadow-lg sm:rounded-2xl sm:px-3 sm:py-4">
-                                    <span x-text="secs"
-                                        class="text-xl font-extrabold leading-none tracking-tight text-secondary-400 sm:text-3xl">00</span>
-                                    <span
-                                        class="mt-2 text-[9px] font-semibold uppercase tracking-wider text-brand-200 sm:text-xs">
-                                        Secs
-                                    </span>
-                                </div>
-
-                            </div>
+                            @include('frontend.pages.home.timmer')
 
                             {{-- Offer Expiry --}}
                             <p
-                                class="mt-3 flex flex-wrap items-start gap-2 text-xs font-medium leading-relaxed text-brand-200 sm:mt-3.5 sm:items-center sm:text-sm">
-                                <iconify-icon icon="lucide:calendar"
-                                    class="mt-0.5 shrink-0 text-sm text-secondary-400 sm:mt-0"></iconify-icon>
+                                class="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium leading-relaxed text-brand-200 sm:text-sm">
+
+                                <iconify-icon icon="lucide:calendar" class="shrink-0 text-sm text-secondary-400">
+                                </iconify-icon>
 
                                 <span>
-                                    Offer ends 31 December 2026, 12:00am AEDT
+                                    Offer ends 31 December 2026, 12:00 AM (Sydney time)
                                 </span>
+
                             </p>
 
                         </div>
                     </div>
 
+
                     {{-- Right enquiry card --}}
                     <div id="enquire" class="offer-animate-right offer-delay-1 lg:col-span-5">
+
                         <div class="relative rounded-3xl border border-neutral-200/80 bg-white p-6 shadow-2xl sm:p-8">
 
                             {{-- Floating Savings Badge --}}
                             <div
-                                class="absolute right-4 top-4 z-10 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#c95a12] to-[#a9430b] text-center text-white shadow-lg shadow-secondary-600/20 sm:right-6 sm:top-6 sm:h-20 sm:w-20">
+                                class="absolute -right-2 -top-4  sm:-right-6 sm:-top-8 z-20 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#c95a12] to-[#a9430b] text-center text-white shadow-lg shadow-secondary-600/20 sm:h-20 sm:w-20">
 
                                 <span class="text-[8px] font-extrabold leading-tight sm:text-[10px]">
                                     Save up to
@@ -307,8 +285,7 @@
 
                             <div>
 
-                                <h2
-                                    class="max-w-[calc(100%-3.5rem)] pr-1 text-lg font-extrabold leading-tight text-neutral-900 sm:max-w-[280px] sm:text-2xl">
+                                <h2 class=" pr-1 text-lg font-extrabold leading-tight text-neutral-900 sm:text-2xl">
                                     Check Your RPL Eligibility
                                 </h2>
 
@@ -367,13 +344,13 @@
 
 
                                     <div>
-                                        <label for="course" class="block text-sm font-semibold text-neutral-700">Course of
+                                        <label for="course" class="block text-sm font-semibold text-neutral-700">Course
+                                            of
                                             interest</label>
                                         <div class="relative mt-1.5">
                                             <span
                                                 class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
-                                                <iconify-icon icon="lucide:graduation-cap"
-                                                    class="text-base"></iconify-icon>
+                                                <iconify-icon icon="lucide:graduation-cap" class="text-base"></iconify-icon>
                                             </span>
                                             <select id="course" name="course" x-model="selectedCourse" required
                                                 class="block w-full appearance-none rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-10 pl-10 text-sm text-neutral-900 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
@@ -399,8 +376,10 @@
                                 </form>
 
                             </div>
+
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>
@@ -561,6 +540,8 @@
             </div>
         </section>
 
+        @include('frontend.pages.home.faqs')
+
         {{-- ===================== FINAL CTA ===================== --}}
         <section
             class="offer-animate-up relative overflow-hidden bg-gradient-to-r from-brand-800 via-brand-600 to-blue-light-900 py-12 sm:py-16 lg:py-20">
@@ -587,58 +568,8 @@
 
 
                 <div class="mx-auto mt-6 w-full max-w-md sm:mt-9">
+                    @include('frontend.pages.home.timmer')
 
-                    <div class="grid grid-cols-4 gap-2 sm:gap-3">
-
-                        {{-- Days --}}
-                        <div
-                            class="flex min-w-0 flex-col items-center justify-center rounded-xl border border-secondary-400/30 bg-brand-900/80 px-1 py-3 shadow-lg sm:rounded-2xl sm:px-3 sm:py-4">
-                            <span x-text="days"
-                                class="text-xl font-extrabold tabular-nums text-secondary-400 sm:text-3xl md:text-4xl">
-                                00
-                            </span>
-                            <span class="mt-1 text-[9px] font-semibold uppercase tracking-wider text-brand-200 sm:text-xs">
-                                Days
-                            </span>
-                        </div>
-
-                        {{-- Hours --}}
-                        <div
-                            class="flex min-w-0 flex-col items-center justify-center rounded-xl border border-blue-light-400/30 bg-brand-900/80 px-1 py-3 shadow-lg sm:rounded-2xl sm:px-3 sm:py-4">
-                            <span x-text="hours"
-                                class="text-xl font-extrabold tabular-nums text-blue-light-300 sm:text-3xl md:text-4xl">
-                                00
-                            </span>
-                            <span class="mt-1 text-[9px] font-semibold uppercase tracking-wider text-brand-200 sm:text-xs">
-                                Hours
-                            </span>
-                        </div>
-
-                        {{-- Minutes --}}
-                        <div
-                            class="flex min-w-0 flex-col items-center justify-center rounded-xl border border-secondary-400/30 bg-brand-900/80 px-1 py-3 shadow-lg sm:rounded-2xl sm:px-3 sm:py-4">
-                            <span x-text="mins"
-                                class="text-xl font-extrabold tabular-nums text-secondary-400 sm:text-3xl md:text-4xl">
-                                00
-                            </span>
-                            <span class="mt-1 text-[9px] font-semibold uppercase tracking-wider text-brand-200 sm:text-xs">
-                                Mins
-                            </span>
-                        </div>
-
-                        {{-- Seconds --}}
-                        <div
-                            class="flex min-w-0 flex-col items-center justify-center rounded-xl border border-orange-400/30 bg-brand-900/80 px-1 py-3 shadow-lg sm:rounded-2xl sm:px-3 sm:py-4">
-                            <span x-text="secs"
-                                class="text-xl font-extrabold tabular-nums text-orange-300 sm:text-3xl md:text-4xl">
-                                00
-                            </span>
-                            <span class="mt-1 text-[9px] font-semibold uppercase tracking-wider text-brand-200 sm:text-xs">
-                                Secs
-                            </span>
-                        </div>
-
-                    </div>
                 </div>
 
                 <div class="mt-9">
@@ -651,6 +582,8 @@
             </div>
         </section>
 
+
+
         <x-ui.modal x-model="bookingOpen" :is-open="$errors->any() && old('form_context') === 'offer_modal'" class="max-w-xl p-6 sm:p-8">
 
             <form action="{{ route('contact.store') }}" method="POST" class="space-y-5">
@@ -658,10 +591,10 @@
                 <input type="hidden" name="form_context" value="offer_modal">
                 {{-- Form Header --}}
                 <div class="mb-6 border-b border-neutral-200 pb-4">
-                    <h3 class="text-xl font-extrabold text-secondary-500">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-secondary-500">
                         Start Your RPL Journey
                     </h3>
-                    <p class="mt-1 text-xs font-medium text-brand-600">
+                    <p class="mt-1 text-xs sm:text-base font-medium text-brand-600">
                         Fill out the form below and we will reach out within 24 hours.
                     </p>
                 </div>
@@ -690,7 +623,7 @@
                 {{-- Submit Button --}}
                 <button type="submit"
                     class="mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-secondary-500 via-secondary-400 to-secondary-600 px-6 py-3.5 text-base font-extrabold text-brand-950 shadow-lg shadow-secondary-500/25 transition hover:from-secondary-400 hover:to-secondary-500 focus:ring-4 focus:ring-secondary-400/40 focus:outline-none">
-                    Start Your Journey
+                    Submit Enquiry
                 </button>
 
                 {{-- Security Notice --}}
