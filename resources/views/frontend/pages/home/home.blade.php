@@ -114,15 +114,7 @@
         days: '00',
         hours: '00',
         mins: '00',
-        secs: '00',
-        submitted: false,
-        modalOpen: false,
-        form: {
-            name: '',
-            phone: '',
-            email: '',
-            course: ''
-        },
+        secs: '00',       
         init() {
             const targetDate = new Date('2026-12-31T00:00:00+11:00').getTime();
             const tick = () => {
@@ -142,187 +134,10 @@
             tick();
             setInterval(tick, 1000);
         },
-        chooseCourse(courseTitle) {
-            this.form.course = courseTitle;
-            this.submitted = false;
-            this.modalOpen = true;
-            document.body.classList.add('overflow-hidden');
-        },
-        openEnquiry() {
-            this.form.course = '';
-            this.submitted = false;
-            this.modalOpen = true;
-            document.body.classList.add('overflow-hidden');
-        },
-        closeEnquiry() {
-            this.modalOpen = false;
-            document.body.classList.remove('overflow-hidden');
-        },
-        handleSubmit() {
-            this.submitted = true;
-        }
-    }" @keydown.escape.window="closeEnquiry()"
-        class="offer-page min-h-screen bg-neutral-25 text-neutral-800 antialiased selection:bg-secondary-400 selection:text-brand-950">
-        <style>
-            [x-cloak] {
-                display: none !important;
-            }
+        
+    }"
+        class="offer-page bg-neutral-25 text-neutral-800 antialiased selection:bg-secondary-400 selection:text-brand-950">
 
-            @keyframes offerFadeUp {
-                from {
-                    opacity: 0;
-                    transform: translate3d(0, 28px, 0);
-                }
-
-                to {
-                    opacity: 1;
-                    transform: translate3d(0, 0, 0);
-                }
-            }
-
-            @keyframes offerFadeLeft {
-                from {
-                    opacity: 0;
-                    transform: translate3d(-32px, 0, 0);
-                }
-
-                to {
-                    opacity: 1;
-                    transform: translate3d(0, 0, 0);
-                }
-            }
-
-            @keyframes offerFadeRight {
-                from {
-                    opacity: 0;
-                    transform: translate3d(32px, 0, 0);
-                }
-
-                to {
-                    opacity: 1;
-                    transform: translate3d(0, 0, 0);
-                }
-            }
-
-            @keyframes offerFadeDown {
-                from {
-                    opacity: 0;
-                    transform: translate3d(0, -24px, 0);
-                }
-
-                to {
-                    opacity: 1;
-                    transform: translate3d(0, 0, 0);
-                }
-            }
-
-            @keyframes offerMarquee {
-                from {
-                    transform: translateX(0);
-                }
-
-                to {
-                    transform: translateX(-50%);
-                }
-            }
-
-            @keyframes pulse-soft {
-
-                0%,
-                100% {
-                    opacity: 1;
-                }
-
-                50% {
-                    opacity: 0.75;
-                }
-            }
-
-            .offer-animate-up {
-                animation: offerFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-            }
-
-            .offer-animate-left {
-                animation: offerFadeLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-            }
-
-            .offer-animate-right {
-                animation: offerFadeRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-            }
-
-            .offer-animate-down {
-                animation: offerFadeDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-            }
-
-            .offer-delay-1 {
-                animation-delay: 0.1s;
-            }
-
-            .offer-delay-2 {
-                animation-delay: 0.2s;
-            }
-
-            .offer-delay-3 {
-                animation-delay: 0.3s;
-            }
-
-            .offer-delay-4 {
-                animation-delay: 0.4s;
-            }
-
-            .offer-marquee {
-                display: flex;
-                width: max-content;
-                animation: offerMarquee 28s linear infinite;
-                will-change: transform;
-            }
-
-            .offer-marquee-wrap {
-                overflow: hidden;
-            }
-
-            .offer-modal-backdrop {
-                background: rgba(15, 23, 42, 0.78);
-                backdrop-filter: blur(8px);
-                -webkit-backdrop-filter: blur(8px);
-            }
-
-            .offer-card-hover {
-                transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-            }
-
-            .offer-card-hover:hover {
-                transform: translateY(-6px);
-            }
-
-            .offer-timer-cell {
-                transition: transform 0.2s ease, box-shadow 0.2s ease;
-            }
-
-            .offer-timer-cell:hover {
-                transform: translateY(-2px);
-            }
-
-            @media (prefers-reduced-motion: reduce) {
-
-                .offer-animate-up,
-                .offer-animate-left,
-                .offer-animate-right,
-                .offer-animate-down,
-                .offer-marquee,
-                .offer-card-hover,
-                .offer-timer-cell {
-                    animation: none !important;
-                    transition: none !important;
-                }
-            }
-
-            @media (max-width: 639px) {
-                .offer-page section {
-                    scroll-margin-top: 1rem;
-                }
-            }
-        </style>
 
         {{-- ===================== HERO ===================== --}}
         <section
@@ -492,14 +307,14 @@
 
                                 <form class="mt-6 space-y-4">
                                     <div>
-                                        <label for="f_name" class="block text-sm font-semibold text-neutral-700">Full
+                                        <label for="name" class="block text-sm font-semibold text-neutral-700">Full
                                             name</label>
                                         <div class="relative mt-1.5">
                                             <span
                                                 class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
                                                 <iconify-icon icon="lucide:user" class="text-base"></iconify-icon>
                                             </span>
-                                            <input id="f_name" x-model="form.name" type="text" required
+                                            <input id="name" type="text" required
                                                 autocomplete="name" placeholder="Your full name"
                                                 class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                                         </div>
@@ -507,27 +322,27 @@
 
                                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                         <div>
-                                            <label for="f_phone"
+                                            <label for="phone"
                                                 class="block text-sm font-semibold text-neutral-700">Mobile number</label>
                                             <div class="relative mt-1.5">
                                                 <span
                                                     class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
                                                     <iconify-icon icon="lucide:phone" class="text-base"></iconify-icon>
                                                 </span>
-                                                <input id="f_phone" x-model="form.phone" type="tel" required
+                                                <input id="phone" type="tel" required
                                                     autocomplete="tel" placeholder="04XX XXX XXX"
                                                     class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                                             </div>
                                         </div>
                                         <div>
-                                            <label for="f_email" class="block text-sm font-semibold text-neutral-700">Email
+                                            <label for="email" class="block text-sm font-semibold text-neutral-700">Email
                                                 address</label>
                                             <div class="relative mt-1.5">
                                                 <span
                                                     class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
                                                     <iconify-icon icon="lucide:mail" class="text-base"></iconify-icon>
                                                 </span>
-                                                <input id="f_email" x-model="form.email" type="email" required
+                                                <input id="email"  type="email" required
                                                     autocomplete="email" placeholder="you@example.com"
                                                     class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                                             </div>
@@ -537,7 +352,7 @@
 
 
                                     <div>
-                                        <label for="f_course" class="block text-sm font-semibold text-neutral-700">Course of
+                                        <label for="course" class="block text-sm font-semibold text-neutral-700">Course of
                                             interest</label>
                                         <div class="relative mt-1.5">
                                             <span
@@ -545,7 +360,7 @@
                                                 <iconify-icon icon="lucide:graduation-cap"
                                                     class="text-base"></iconify-icon>
                                             </span>
-                                            <select id="f_course" x-model="form.course" required
+                                            <select id="course"  required
                                                 class="block w-full appearance-none rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-10 pl-10 text-sm text-neutral-900 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
                                                 <option value="">Select a course</option>
                                                 @foreach ($courses as $course)

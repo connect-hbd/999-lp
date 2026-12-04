@@ -1313,3 +1313,162 @@ pre[class*='language-'] {
         #f5f9fb;
 }
 
+
+   [x-cloak] {
+                display: none !important;
+            }
+
+            @keyframes offerFadeUp {
+                from {
+                    opacity: 0;
+                    transform: translate3d(0, 28px, 0);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translate3d(0, 0, 0);
+                }
+            }
+
+            @keyframes offerFadeLeft {
+                from {
+                    opacity: 0;
+                    transform: translate3d(-32px, 0, 0);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translate3d(0, 0, 0);
+                }
+            }
+
+            @keyframes offerFadeRight {
+                from {
+                    opacity: 0;
+                    transform: translate3d(32px, 0, 0);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translate3d(0, 0, 0);
+                }
+            }
+
+            @keyframes offerFadeDown {
+                from {
+                    opacity: 0;
+                    transform: translate3d(0, -24px, 0);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translate3d(0, 0, 0);
+                }
+            }
+
+            @keyframes offerMarquee {
+                from {
+                    transform: translateX(0);
+                }
+
+                to {
+                    transform: translateX(-50%);
+                }
+            }
+
+            @keyframes pulse-soft {
+
+                0%,
+                100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.75;
+                }
+            }
+
+            .offer-animate-up {
+                animation: offerFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+
+            .offer-animate-left {
+                animation: offerFadeLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+
+            .offer-animate-right {
+                animation: offerFadeRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+
+            .offer-animate-down {
+                animation: offerFadeDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+
+            .offer-delay-1 {
+                animation-delay: 0.1s;
+            }
+
+            .offer-delay-2 {
+                animation-delay: 0.2s;
+            }
+
+            .offer-delay-3 {
+                animation-delay: 0.3s;
+            }
+
+            .offer-delay-4 {
+                animation-delay: 0.4s;
+            }
+
+            .offer-marquee {
+                display: flex;
+                width: max-content;
+                animation: offerMarquee 28s linear infinite;
+                will-change: transform;
+            }
+
+            .offer-marquee-wrap {
+                overflow: hidden;
+            }
+
+            .offer-modal-backdrop {
+                background: rgba(15, 23, 42, 0.78);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+
+            .offer-card-hover {
+                transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            }
+
+            .offer-card-hover:hover {
+                transform: translateY(-6px);
+            }
+
+            .offer-timer-cell {
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            .offer-timer-cell:hover {
+                transform: translateY(-2px);
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+
+                .offer-animate-up,
+                .offer-animate-left,
+                .offer-animate-right,
+                .offer-animate-down,
+                .offer-marquee,
+                .offer-card-hover,
+                .offer-timer-cell {
+                    animation: none !important;
+                    transition: none !important;
+                }
+            }
+
+            @media (max-width: 639px) {
+                .offer-page section {
+                    scroll-margin-top: 1rem;
+                }
+            }
