@@ -53,7 +53,7 @@
                 ? str($lastSegment)->replace('-', ' ')->title()
                 : $siteName));
 
-    $fullTitle = "{$pageTitle} | {$siteName}";
+    $fullTitle = "{$siteName}";
 
     /*
     |--------------------------------------------------------------------------

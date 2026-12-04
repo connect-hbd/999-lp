@@ -12,8 +12,7 @@
             'name' => $contact->name,
             'email' => $contact->email,
             'phone' => $contact->phone,
-            'form_type' => $contact->form_type,
-            'message' => $contact->message,
+            'course' => $contact->course,
         ];
     })->values();
 
@@ -81,8 +80,7 @@
                             <th class="px-5 py-4 text-xs font-medium text-neutral-500 uppercase tracking-wider">Name</th>
                             <th class="px-5 py-4 text-xs font-medium text-neutral-500 uppercase tracking-wider">Email</th>
                             <th class="px-5 py-4 text-xs font-medium text-neutral-500 uppercase tracking-wider">Phone</th>
-                            <th class="px-5 py-4 text-xs font-medium text-neutral-500 uppercase tracking-wider">Type</th>
-                            <th class="px-5 py-4 text-xs font-medium text-neutral-500 uppercase tracking-wider">Message</th>
+                            <th class="px-5 py-4 text-xs font-medium text-neutral-500 uppercase tracking-wider">Course</th>
                             <th class="px-5 py-4 text-xs font-medium text-neutral-500 uppercase tracking-wider text-right">Action</th>
                         </tr>
                     </thead>
@@ -104,9 +102,8 @@
                                 <td class="px-5 py-4 text-sm text-neutral-500 dark:text-neutral-400" x-text="row.phone"></td>
 
                                 <td class="px-5 py-4 text-sm text-neutral-500 dark:text-neutral-400">
-                                    <span x-text="row.form_type"></span>
+                                    <span x-text="row.course"></span>
                                 </td>
-                                <td class="px-5 py-4 text-sm text-neutral-500 dark:text-neutral-400" x-text="row.message"></td>
                                
                                 <td class="px-5 py-4 text-right">
                                     <div class="flex justify-end gap-2">                                      

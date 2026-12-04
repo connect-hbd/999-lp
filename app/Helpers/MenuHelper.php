@@ -63,13 +63,13 @@ class MenuHelper
                         'route' => 'role.event-leads.index',
                         'permission' => 'event-leads.list',
                     ],
-                    [
-                        'name' => 'Courses Leads',
-                        'route' => 'role.contacts.index',
-                        'permission' => 'contact.list',
-                    ],
+                    // [
+                    //     'name' => 'Courses Leads',
+                    //     'route' => 'role.contacts.index',
+                    //     'permission' => 'contact.list',
+                    // ],
                      [
-                        'name' => 'Contact Leads',
+                        'name' => 'Enrollment Leads',
                         'route' => 'role.contacts.index',
                         'permission' => 'contact.list',
                     ],
