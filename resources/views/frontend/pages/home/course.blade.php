@@ -79,7 +79,7 @@
                          </div>
                          <button type="button"
                              data-course="{{ $course['full_title'] }}"
-                             @click="selectedCourse = $event.currentTarget.dataset.course; bookingOpen = true"
+                             @click="selectedCourse = $event.currentTarget.dataset.course; enrollOpen = true"
                              class="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition
                                 {{ $course['featured']
                                     ? 'bg-gradient-to-r from-secondary-500 to-secondary-600 text-brand-950 shadow-md hover:from-secondary-400 hover:to-secondary-500'
@@ -94,11 +94,12 @@
      </div>
  </section>
 
-    <x-ui.modal x-model="bookingOpen" :is-open="$errors->any()" class="max-w-xl p-6 sm:p-8">
+    <x-ui.modal x-model="enrollOpen" :is-open="$errors->any() && old('form_context') === 'enquire_now_modal'" class="max-w-xl p-6 sm:p-8">
 
             <form action="{{ route('contact.store') }}" method="POST" class="space-y-5">
                 @csrf
-                <input type="text" name="course"  hidden>
+                <input type="hidden" name="form_context" value="enquire_now_modal">
+                <input type="hidden" name="course" x-model="selectedCourse">
 
                 {{-- Close Button --}} 
 
@@ -117,12 +118,12 @@
 
                     {{-- Full Name --}}
                     <div>
-                        <label for="name"
+                        <label for="enquire_name"
                             class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
                             Full Name <span class="text-red-500">*</span>
                         </label>
 
-                        <input type="text" id="name" name="name" value="{{ old('name') }}"
+                        <input type="text" id="enquire_name" name="name" value="{{ old('name') }}"
                             autocomplete="name" placeholder="John Doe" required
                             class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
 
@@ -133,12 +134,12 @@
 
                     {{-- Email --}}
                     <div>
-                        <label for="email"
+                        <label for="enquire_email"
                             class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
                             Email Address <span class="text-red-500">*</span>
                         </label>
 
-                        <input type="email" id="email" name="email" value="{{ old('email') }}"
+                        <input type="email" id="enquire_email" name="email" value="{{ old('email') }}"
                             autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false"
                             placeholder="john@example.com" required
                             class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
@@ -151,12 +152,12 @@
 
                 {{-- Phone Number --}}
                 <div>
-                    <label for="phone"
+                    <label for="enquire_phone"
                         class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
                         Phone Number <span class="text-red-500">*</span>
                     </label>
 
-                    <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" autocomplete="tel"
+                    <input type="tel" id="enquire_phone" name="phone" value="{{ old('phone') }}" autocomplete="tel"
                         placeholder="+880 1978-855506" required
                         class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
 

@@ -112,6 +112,7 @@
 
     <main x-data="{
         bookingOpen: false,
+        enrollOpen: false,
         days: '00',
         hours: '00',
         mins: '00',
@@ -317,6 +318,7 @@
 
                                 <form class="mt-6 space-y-4" action="{{ route('contact.store') }}" method="POST">
                                     @csrf
+                                    <input type="hidden" name="form_context" value="inline_offer">
                                     <div>
                                         <label for="name" class="block text-sm font-semibold text-neutral-700">Full
                                             name</label>
@@ -325,8 +327,8 @@
                                                 class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
                                                 <iconify-icon icon="lucide:user" class="text-base"></iconify-icon>
                                             </span>
-                                            <input id="name" name="name" type="text" value="{{ old('name') }}" required autocomplete="name"
-                                                placeholder="Your full name"
+                                            <input id="name" name="name" type="text" value="{{ old('name') }}"
+                                                required autocomplete="name" placeholder="Your full name"
                                                 class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                                         </div>
                                     </div>
@@ -340,7 +342,8 @@
                                                     class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
                                                     <iconify-icon icon="lucide:phone" class="text-base"></iconify-icon>
                                                 </span>
-                                                <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" required autocomplete="tel"
+                                                <input id="phone" name="phone" type="tel"
+                                                    value="{{ old('phone') }}" required autocomplete="tel"
                                                     placeholder="04XX XXX XXX"
                                                     class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                                             </div>
@@ -353,7 +356,8 @@
                                                     class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
                                                     <iconify-icon icon="lucide:mail" class="text-base"></iconify-icon>
                                                 </span>
-                                                <input id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email"
+                                                <input id="email" name="email" type="email"
+                                                    value="{{ old('email') }}" required autocomplete="email"
                                                     placeholder="you@example.com"
                                                     class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                                             </div>
@@ -368,7 +372,8 @@
                                         <div class="relative mt-1.5">
                                             <span
                                                 class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
-                                                <iconify-icon icon="lucide:graduation-cap" class="text-base"></iconify-icon>
+                                                <iconify-icon icon="lucide:graduation-cap"
+                                                    class="text-base"></iconify-icon>
                                             </span>
                                             <select id="course" name="course" x-model="selectedCourse" required
                                                 class="block w-full appearance-none rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-10 pl-10 text-sm text-neutral-900 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
@@ -434,7 +439,7 @@
         </section>
 
         {{-- ===================== QUALIFICATIONS ===================== --}}
-       @include('frontend.pages.home.course')
+        @include('frontend.pages.home.course')
 
         {{-- @include('frontend.pages.home.review') --}}
 
@@ -646,74 +651,40 @@
             </div>
         </section>
 
-        <x-ui.modal x-model="bookingOpen" :is-open="$errors->any()" class="max-w-xl p-6 sm:p-8">
+        <x-ui.modal x-model="bookingOpen" :is-open="$errors->any() && old('form_context') === 'offer_modal'" class="max-w-xl p-6 sm:p-8">
 
             <form action="{{ route('contact.store') }}" method="POST" class="space-y-5">
                 @csrf
-                <input type="hidden" name="course" x-model="selectedCourse">
-
+                <input type="hidden" name="form_context" value="offer_modal">
                 {{-- Form Header --}}
                 <div class="mb-6 border-b border-neutral-200 pb-4">
                     <h3 class="text-xl font-extrabold text-secondary-500">
-                       Start Your RPL Journey
+                        Start Your RPL Journey
                     </h3>
-                    <p class="mt-1 text-sm font-semibold text-brand-700" x-text="selectedCourse"></p>
                     <p class="mt-1 text-xs font-medium text-brand-600">
                         Fill out the form below and we will reach out within 24 hours.
                     </p>
                 </div>
 
-                {{-- Name & Email --}}
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                @include('frontend.pages.home._form')
 
-                    {{-- Full Name --}}
-                    <div>
-                        <label for="name"
-                            class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
-                            Full Name <span class="text-red-500">*</span>
-                        </label>
-
-                        <input type="text" id="name" name="name" value="{{ old('name') }}"
-                            autocomplete="name" placeholder="John Doe" required
-                            class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
-
-                        @error('name')
-                            <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    {{-- Email --}}
-                    <div>
-                        <label for="email"
-                            class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
-                            Email Address <span class="text-red-500">*</span>
-                        </label>
-
-                        <input type="email" id="email" name="email" value="{{ old('email') }}"
-                            autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false"
-                            placeholder="john@example.com" required
-                            class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
-
-                        @error('email')
-                            <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
-                        @enderror
-                    </div>
-                </div>
-
-                {{-- Phone Number --}}
                 <div>
-                    <label for="phone"
-                        class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-neutral-800">
-                        Phone Number <span class="text-red-500">*</span>
-                    </label>
-
-                    <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" autocomplete="tel"
-                        placeholder="+880 1978-855506" required
-                        class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
-
-                    @error('phone')
-                        <p class="mt-1 text-xs text-red-500">{{ $message }}</p>
-                    @enderror
+                    <label for="course" class="block text-sm font-semibold text-neutral-700">Course of
+                        interest</label>
+                    <div class="relative mt-1.5">
+                        <span
+                            class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-neutral-400">
+                            <iconify-icon icon="lucide:graduation-cap" class="text-base"></iconify-icon>
+                        </span>
+                        <select id="offer_course" name="course" x-model="selectedCourse" required
+                            class="block w-full appearance-none rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-10 pl-10 text-sm text-neutral-900 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
+                            <option value="">Select a course</option>
+                            @foreach ($courses as $course)
+                                <option value="{{ $course['full_title'] }}">{{ $course['full_title'] }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
 
                 {{-- Submit Button --}}
@@ -733,10 +704,9 @@
         </x-ui.modal>
 
         @if (session('success'))
-            <div x-data="{ showModal: true }" x-show="showModal" x-transition
-                @keydown.escape.window="showModal = false"
-                class="fixed inset-0 z-[100000] flex items-center justify-center bg-black/50 p-4"
-                style="display: none" role="dialog" aria-modal="true" aria-labelledby="form-success-title">
+            <div x-data="{ showModal: true }" x-show="showModal" x-transition @keydown.escape.window="showModal = false"
+                class="fixed inset-0 z-[100000] flex items-center justify-center bg-black/50 p-4" style="display: none"
+                role="dialog" aria-modal="true" aria-labelledby="form-success-title">
                 <div @click.away="showModal = false"
                     class="flex w-full max-w-md flex-col items-center justify-center rounded-2xl bg-white p-8 text-center shadow-xl">
                     <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
