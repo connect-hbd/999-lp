@@ -114,7 +114,14 @@
         days: '00',
         hours: '00',
         mins: '00',
-        secs: '00',       
+        secs: '00',
+        selectedCourse: '',
+        timer: null,
+        chooseCourse(course = '') {
+            this.selectedCourse = course;
+            document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => document.getElementById('course')?.focus({ preventScroll: true }), 500);
+        },
         init() {
             const targetDate = new Date('2026-12-31T00:00:00+11:00').getTime();
             const tick = () => {
@@ -132,16 +139,18 @@
                 this.secs = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
             };
             tick();
-            setInterval(tick, 1000);
+            this.timer = setInterval(tick, 1000);
         },
-        
+        destroy() {
+            if (this.timer) clearInterval(this.timer);
+        }
     }"
-        class="offer-page bg-neutral-25 text-neutral-800 antialiased selection:bg-secondary-400 selection:text-brand-950">
+        class="offer-page overflow-x-hidden bg-neutral-25 text-neutral-800 antialiased selection:bg-secondary-400 selection:text-brand-950">
 
 
         {{-- ===================== HERO ===================== --}}
         <section
-            class="relative overflow-hidden bg-gradient-to-br from-brand-800 via-brand-600 to-blue-light-900 pt-12 pb-14 sm:pt-14 sm:pb-18 lg:pt-20 lg:pb-24">
+            class="relative overflow-hidden bg-gradient-to-br from-brand-800 via-brand-600 to-blue-light-900 pt-9 pb-10 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-24">
             {{-- Soft brand glows --}}
             <div
                 class="pointer-events-none absolute -top-32 -left-32 h-[28rem] w-[28rem] rounded-full bg-secondary-500/20 blur-3xl">
@@ -153,7 +162,7 @@
             </div>
 
             <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+                <div class="grid min-w-0 grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
 
                     {{-- Left content --}}
                     <div
@@ -165,7 +174,7 @@
                         </div>
 
                         <h1
-                            class="mt-6 w-[90%] sm:w-full text-2xl text-center sm:text-start font-extrabold tracking-tight text-white sm:text-3xl md:text-4xl lg:text-[2.75rem] xl:text-5xl lg:leading-[1.15]">
+                            class="mt-5 w-[90%] max-w-3xl text-2xl text-center sm:text-start font-extrabold tracking-tight text-white sm:text-3xl md:text-4xl lg:text-[2.75rem] xl:text-5xl lg:leading-[1.15]">
                             Turn Your Care Experience Into a
                             <span
                                 class="bg-gradient-to-r from-secondary-300 via-secondary-400 to-orange-300 bg-clip-text text-transparent">
@@ -181,7 +190,7 @@
 
                         {{-- Price Strip --}}
                         <div
-                            class="mt-7 w-full max-w-fit rounded-2xl border border-brand-300/25 bg-brand-900/70 px-3 py-3 shadow-xl backdrop-blur-sm sm:px-5 sm:py-4">
+                            class="mt-6 w-full max-w-md rounded-2xl border border-brand-300/25 bg-brand-900/70 px-3 py-3 shadow-xl backdrop-blur-sm sm:px-5 sm:py-4">
 
                             <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-x-3">
 
@@ -211,10 +220,10 @@
                         </div>
 
                         {{-- Countdown --}}
-                        <div class="mt-7 w-full sm:mt-9">
+                        <div class="mt-6 w-full sm:mt-9">
 
                             {{-- Countdown Timer --}}
-                            <div class="grid w-full max-w-md grid-cols-4 gap-2 sm:gap-3.5" aria-live="off">
+                            <div class="grid w-full max-w-md grid-cols-4 gap-1.5 sm:gap-3" aria-live="off">
 
                                 {{-- Days --}}
                                 <div
@@ -282,22 +291,22 @@
 
                             {{-- Floating Savings Badge --}}
                             <div
-                                class="absolute -top-7 right-4 z-10 flex h-[82px] w-[82px] flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#c95a12] to-[#c95a12] text-center text-white shadow-xl shadow-secondary-600/25 sm:-top-8 sm:right-6 sm:h-24 sm:w-24">
+                                class="absolute right-4 top-4 z-10 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#c95a12] to-[#a9430b] text-center text-white shadow-lg shadow-secondary-600/20 sm:right-6 sm:top-6 sm:h-20 sm:w-20">
 
-                                <span class="text-[10px] font-extrabold leading-tight sm:text-xs">
+                                <span class="text-[8px] font-extrabold leading-tight sm:text-[10px]">
                                     Save up to
                                 </span>
 
-                                <span class="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+                                <span class="text-lg font-extrabold leading-tight tracking-tight sm:text-2xl">
                                     $501
                                 </span>
 
                             </div>
 
-                            <div x-show="!submitted" x-transition>
+                            <div>
 
                                 <h2
-                                    class="max-w-[220px] pr-2 text-xl font-extrabold leading-tight text-neutral-900 sm:max-w-[280px] sm:text-2xl">
+                                    class="max-w-[calc(100%-3.5rem)] pr-1 text-lg font-extrabold leading-tight text-neutral-900 sm:max-w-[280px] sm:text-2xl">
                                     Check Your RPL Eligibility
                                 </h2>
 
@@ -360,7 +369,7 @@
                                                 <iconify-icon icon="lucide:graduation-cap"
                                                     class="text-base"></iconify-icon>
                                             </span>
-                                            <select id="course"  required
+                                            <select id="course" name="course" x-model="selectedCourse" required
                                                 class="block w-full appearance-none rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-10 pl-10 text-sm text-neutral-900 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
                                                 <option value="">Select a course</option>
                                                 @foreach ($courses as $course)
@@ -443,7 +452,7 @@
 
                 <div class="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
                     @foreach ($courses as $index => $course)
-                        <div class="offer-animate-up offer-card-hover relative flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-sm sm:p-7
+                        <div class="offer-animate-up offer-card-hover relative flex min-w-0 flex-col justify-between rounded-2xl border bg-white p-4 shadow-sm sm:p-6 lg:p-7
                         {{ $course['featured']
                             ? 'border-2 border-secondary-500 bg-gradient-to-b from-secondary-25 to-white shadow-xl'
                             : 'border-neutral-200 hover:border-' . $course['accent'] . '-400 hover:shadow-xl' }}"
@@ -505,7 +514,7 @@
                                     <span
                                         class="text-3xl font-extrabold text-brand-600">${{ number_format($course['offer_price']) }}</span>
                                 </div>
-                                <button type="button" @click="chooseCourse('{{ $course['full_title'] }}')"
+                                <button type="button" @click="chooseCourse(@js($course['full_title']))"
                                     class="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition
                                 {{ $course['featured']
                                     ? 'bg-gradient-to-r from-secondary-500 to-secondary-600 text-brand-950 shadow-md hover:from-secondary-400 hover:to-secondary-500'
@@ -520,7 +529,7 @@
             </div>
         </section>
 
-        @include('frontend.pages.home.review')
+        {{-- @include('frontend.pages.home.review') --}}
 
         {{-- ===================== HOW RPL WORKS ===================== --}}
         <section
@@ -617,28 +626,28 @@
             </div>
         </section>
 
-        {{-- ===================== CAREER PATHWAYS ===================== --}}
-        <section class="bg-neutral-50 py-12 sm:py-16">
-            <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 md:text-4xl">
-                    Where This Can Take You
-                </h2>
-                <p class="mt-3 text-base text-neutral-600 sm:text-lg">
-                    Aged care and disability support are in high demand across Australia.
-                </p>
+   {{-- ===================== CAREER PATHWAYS ===================== --}}
+<section class="bg-neutral-50 py-12 sm:py-16">
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 md:text-4xl">
+            Where This Can Take You
+        </h2>
+        <p class="mt-3 text-base text-neutral-600 sm:text-lg">
+            Aged care and disability support are in high demand across Australia.
+        </p>
 
-                <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
-                    @foreach ($careerPathways as $path)
-                        <span
-                            class="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-4 py-2.5 text-sm font-semibold text-neutral-800 shadow-2xs transition hover:border-brand-300 hover:shadow-sm sm:px-5">
-                            <iconify-icon icon="lucide:{{ $path['icon'] }}"
-                                class="text-base {{ $path['color'] }}"></iconify-icon>
-                            <span>{{ $path['label'] }}</span>
-                        </span>
-                    @endforeach
-                </div>
-            </div>
-        </section>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
+            @foreach ($careerPathways as $path)
+                <span
+                    class="inline-flex max-w-full items-center gap-2 rounded-full border border-neutral-300 bg-white px-3.5 py-2 text-left text-sm font-semibold text-neutral-800 shadow-2xs transition hover:border-brand-300 hover:shadow-sm sm:px-5 sm:py-2.5">
+                    <iconify-icon icon="lucide:{{ $path['icon'] }}"
+                        class="shrink-0 text-base {{ $path['color'] }}"></iconify-icon>
+                    <span class="min-w-0 break-words leading-snug">{{ $path['label'] }}</span>
+                </span>
+            @endforeach
+        </div>
+    </div>
+</section>
 
         {{-- ===================== FINAL CTA ===================== --}}
         <section
@@ -665,7 +674,7 @@
                 </p>
 
 
-                <div class="mx-auto mt-7 w-full max-w-md px-2 sm:mt-9 sm:px-0">
+                <div class="mx-auto mt-6 w-full max-w-md sm:mt-9">
 
                     <div class="grid grid-cols-4 gap-2 sm:gap-3">
 
@@ -721,8 +730,8 @@
                 </div>
 
                 <div class="mt-9">
-                    <button type="button"
-                        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-secondary-500 to-secondary-600 px-8 py-4 text-base font-extrabold text-brand-950 shadow-xl shadow-secondary-500/25 transition hover:from-secondary-400 hover:to-secondary-500 focus:ring-4 focus:ring-secondary-400/40 focus:outline-none">
+                    <button type="button" @click="chooseCourse('')"
+                        class="inline-flex w-full justify-center items-center gap-2 rounded-xl bg-gradient-to-r from-secondary-500 to-secondary-600 px-6 py-3.5 text-sm font-extrabold text-brand-950 shadow-xl sm:w-auto sm:px-8 sm:py-4 sm:text-base shadow-secondary-500/25 transition hover:from-secondary-400 hover:to-secondary-500 focus:ring-4 focus:ring-secondary-400/40 focus:outline-none">
                         <span>Enquire & Claim $999 Offer</span>
                         <iconify-icon icon="lucide:arrow-right" class="text-lg"></iconify-icon>
                     </button>

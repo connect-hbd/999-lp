@@ -98,7 +98,7 @@
                 Student Testimonials
             </span>
 
-            <h2 class="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            <h2 class="mt-5 text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 md:text-4xl">
                 Loved by Our
                 <span class="text-brand-600">Students</span>
             </h2>
