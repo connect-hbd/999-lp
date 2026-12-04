@@ -49,6 +49,7 @@ Route::prefix('{role}')
         Route::resource('users', UserController::class);
        
        
+        Route::post('contacts/export', [ContactController::class, 'export'])->name('contacts.export');
         Route::resource('contacts', ContactController::class);
         Route::resource('subscribers', SubscriberController::class);
         Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');

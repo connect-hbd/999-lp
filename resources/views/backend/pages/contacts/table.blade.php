@@ -8,7 +8,7 @@
 
     $tableRowData = $collection->map(function ($contact) {
         return [
-            'id' => $contact->id,
+            'id' => (string) $contact->id,
             'name' => $contact->name,
             'email' => $contact->email,
             'phone' => $contact->phone,
@@ -76,6 +76,9 @@
                 <table class="w-full text-left border-collapse">
                     <thead class="bg-neutral-50 dark:bg-white/2 border-b border-neutral-100 dark:border-white/5">
                         <tr>
+                            <th class="px-5 py-4 text-xs font-medium text-neutral-500 uppercase tracking-wider">
+                                <input type="checkbox" aria-label="Select all contacts" @change="selectedContactIds = $event.target.checked ? tableRowData.map(row => row.id) : []" class="rounded border-neutral-300 text-brand-600 focus:ring-brand-500">
+                            </th>
                             <th class="px-5 py-4 text-xs font-medium text-neutral-500 uppercase tracking-wider">Id</th>
                             <th class="px-5 py-4 text-xs font-medium text-neutral-500 uppercase tracking-wider">Name</th>
                             <th class="px-5 py-4 text-xs font-medium text-neutral-500 uppercase tracking-wider">Email</th>
@@ -94,6 +97,9 @@
                         </template>
                         <template x-for="row in tableRowData" :key="row.id">
                             <tr class="hover:bg-neutral-50/50 dark:hover:bg-white/1 transition-colors">
+                                <td class="px-5 py-4">
+                                    <input type="checkbox" :value="row.id" x-model="selectedContactIds" :aria-label="'Select ' + row.name" class="rounded border-neutral-300 text-brand-600 focus:ring-brand-500">
+                                </td>
                                 <td class="px-5 py-4">
                                     <span class="px-2 py-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 rounded text-xs font-mono" x-text="row.id"></span>
                                 </td>                              
