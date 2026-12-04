@@ -2,43 +2,98 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
 <section x-data="{
-    reviews: [{
-            id: 1,
-            headline: 'Great experience with my RPL journey',
-            text: 'Replace this with a real student review about their RPL experience.',
-            name: 'Student name',
-            qualification: 'Certificate III',
-            date: 'Month 2026',
-            rating: 5
-        },
-        {
-            id: 2,
-            headline: 'Excellent support throughout the process',
-            text: 'Replace this with a real student review about the support they received.',
-            name: 'Student name',
-            qualification: 'Certificate IV',
-            date: 'Month 2026',
-            rating: 5
-        },
-        {
-            id: 3,
-            headline: 'A quick and simple process',
-            text: 'Replace this with a real student review about how quick and simple it was.',
-            name: 'Student name',
-            qualification: 'Diploma',
-            date: 'Month 2026',
-            rating: 5
-        },
-        {
-            id: 4,
-            headline: 'Helped me progress in my career',
-            text: 'Replace this with a real student review about their career progression.',
-            name: 'Student name',
-            qualification: 'Certificate III',
-            date: 'Month 2026',
-            rating: 5
-        }
-    ],
+    reviews: [
+    {
+        id: 1,
+        headline: 'Great experience with my RPL journey',
+        text: 'The Certificate IV in Ageing Support was a great step in my professional journey. The process was well guided, and I appreciated the support throughout my learning and assessment.',
+        name: 'JUNALYN GRABAU',
+        qualification: 'Certificate IV in Ageing Support',
+        date: '2026',
+        rating: 5
+    },
+    {
+        id: 2,
+        headline: 'Pleased with my learning journey',
+        text: 'I am pleased with my Diploma of Community Services journey. The guidance and communication made the process much easier to understand. Thank you for the support.',
+        name: 'FLORENCE LORA',
+        qualification: 'Diploma of Community Services',
+        date: '2026',
+        rating: 5
+    },
+    {
+        id: 3,
+        headline: 'Straightforward enrolment and assessment',
+        text: 'The enrolment and assessment process was straightforward. I appreciated the clear instructions and assistance provided along the way.',
+        name: 'REDOLF KWAME OSEI',
+        qualification: 'Certificate III in Individual Support',
+        date: '2026',
+        rating: 5
+    },
+    {
+        id: 4,
+        headline: 'A positive experience from start to finish',
+        text: 'A positive experience from start to finish. The team provided helpful guidance and made sure I understood the steps involved in obtaining my qualification.',
+        name: 'CONNER JAMES FREEMAN',
+        qualification: 'Certificate III in Individual Support',
+        date: '2026',
+        rating: 5
+    },
+    {
+        id: 5,
+        headline: 'Supportive qualification journey',
+        text: 'I appreciated the support throughout my qualification journey. The process helped me demonstrate my existing skills and knowledge in Individual Support.',
+        name: 'VAN VIET NGUYEN',
+        qualification: 'Certificate III in Individual Support (Ageing & Disability)',
+        date: '2026',
+        rating: 5
+    },
+    {
+        id: 6,
+        headline: 'Helpful and supportive team',
+        text: 'The team was helpful and supportive throughout my Diploma of Community Services journey. Communication was clear, and I appreciated the guidance provided.',
+        name: 'FIONA MACLIVER',
+        qualification: 'Diploma of Community Services',
+        date: '2026',
+        rating: 5
+    },
+    {
+        id: 7,
+        headline: 'Clear guidance throughout the process',
+        text: 'I had a positive experience throughout the process. The guidance I received helped me understand the assessment requirements and progress through my qualification.',
+        name: 'AMANDA MACKENZIE KLUDAS',
+        qualification: 'Diploma of Community Services',
+        date: '2026',
+        rating: 5
+    },
+    {
+        id: 8,
+        headline: 'Happy with my learning experience',
+        text: 'I am happy with my learning and assessment experience. The support and clear communication made the process easier to follow.',
+        name: 'MARY CABILIN TOMAQUIN',
+        qualification: 'Certificate III in Individual Support (Ageing & Disability)',
+        date: '2026',
+        rating: 5
+    },
+    {
+        id: 9,
+        headline: 'Smooth and supportive experience',
+        text: 'A smooth and supportive experience. I appreciated having clear guidance at every stage of my Certificate III in Individual Support journey.',
+        name: 'KATY VAN PROOJIE',
+        qualification: 'Certificate III in Individual Support',
+        date: '2026',
+        rating: 5
+    },
+    {
+        id: 10,
+        headline: 'Informative and well-organised process',
+        text: 'The process was informative and well organised. I appreciated the assistance provided and the opportunity to have my existing knowledge and experience assessed.',
+        name: 'AKANIMO EZEKIEL EKPO',
+        qualification: 'Diploma of Community Services',
+        date: '2026',
+        rating: 5
+    }
+],
 
     swiper: null,
 
@@ -167,8 +222,6 @@
 
                                         <p class="mt-1 text-xs text-slate-500">
                                             <span x-text="review.qualification"></span>
-                                            <span class="mx-1">·</span>
-                                            <span x-text="review.date"></span>
                                         </p>
                                     </div>
 

@@ -190,28 +190,27 @@
                     <div
                         class="offer-animate-left lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
                         <div
-                            class="inline-flex items-center gap-2 rounded-full border border-secondary-400/40 bg-secondary-500/15 px-4 py-1.5 text-sm font-semibold text-secondary-300 backdrop-blur-sm">
+                            class="inline-flex uppercase items-center gap-2 rounded-full border border-secondary-400/40 bg-secondary-500/15 px-4 py-1.5 text-xs font-semibold text-secondary-300 backdrop-blur-sm">
                             <iconify-icon icon="lucide:gift" class="text-base text-secondary-400"></iconify-icon>
-                            <span>Christmas Offer · Limited Festive Pricing</span>
+                            <span>Christmas Offer</span>
                         </div>
 
                         <h1
                             class="mt-5 w-[90%] max-w-3xl text-2xl text-center sm:text-start font-extrabold tracking-tight text-white sm:text-3xl md:text-4xl lg:text-[2.75rem] xl:text-5xl lg:leading-[1.15]">
-                            Turn Your Care Experience Into a
+                            Care Experience? Get Recognised for
                             <span
-                                class="bg-gradient-to-r from-secondary-300 via-secondary-400 to-orange-300 bg-clip-text text-transparent">
-                                Qualification
+                                class="bg-gradient-to-r from-secondary-300 via-secondary-400 to-orange-300 bg-clip-text text-transparent text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl ">
+                                $999!
                             </span>
                         </h1>
 
-                        <p class="mt-5 max-w-xl text-sm leading-relaxed text-brand-100 sm:text-base md:text-lg">
+                        <p class="mt-5 max-w-xl leading-relaxed text-brand-100 text-sm md:text-base">
                             Empathy meets expertise: gain your nationally recognised Community Services qualification
-                            through RPL for just
-                            <span class="font-extrabold text-secondary-400">$999</span>.
+                            through RPL.
                         </p>
 
                         {{-- Price Strip --}}
-                        <div
+                        {{-- <div
                             class="mt-6 w-full max-w-md rounded-2xl border border-brand-300/25 bg-brand-900/70 px-3 py-3 shadow-xl backdrop-blur-sm sm:px-5 sm:py-4">
 
                             <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-x-3">
@@ -239,7 +238,7 @@
                                 </div>
 
                             </div>
-                        </div>
+                        </div> --}}
 
                         {{-- Countdown --}}
                         <div class="mt-6 w-full sm:mt-9">
@@ -248,11 +247,7 @@
                             @include('frontend.pages.home.timmer')
 
                             {{-- Offer Expiry --}}
-                            <p
-                                class="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium leading-relaxed text-brand-200 sm:text-sm">
-
-                                <iconify-icon icon="lucide:calendar" class="shrink-0 text-sm text-secondary-400">
-                                </iconify-icon>
+                            <p class="mt-3 text-xs text-brand-200">
 
                                 <span>
                                     Offer ends 31 December 2026, 12:00 AM (Sydney time)
@@ -261,6 +256,42 @@
                             </p>
 
                         </div>
+                        <ul class="mt-5 sm:mt-6 flex flex-col items-center lg:items-start gap-2 sm:gap-3">
+
+                            <li class="flex items-start gap-3 w-full max-w-md lg:max-w-none">
+                                <span
+                                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary-400/15">
+                                    <iconify-icon icon="lucide:shield-check"
+                                        class="text-base text-secondary-400"></iconify-icon>
+                                </span>
+                                <span class="text-sm sm:text-base leading-5 text-white/90 text-left">
+                                    Nationally recognised training
+                                </span>
+                            </li>
+
+                            <li class="flex items-start gap-3 w-full max-w-md lg:max-w-none">
+                                <span
+                                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary-400/15">
+                                    <iconify-icon icon="lucide:shield-check"
+                                        class="text-base text-secondary-400"></iconify-icon>
+                                </span>
+                                <span class="text-sm sm:text-base leading-5 text-white/90 text-left">
+                                    Turn your existing work experience into a recognised qualification
+                                </span>
+                            </li>
+
+                            <li class="flex items-start gap-3 w-full max-w-md lg:max-w-none">
+                                <span
+                                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary-400/15">
+                                    <iconify-icon icon="lucide:shield-check"
+                                        class="text-base text-secondary-400"></iconify-icon>
+                                </span>
+                                <span class="text-sm sm:text-base leading-5 text-white/90 text-left">
+                                    Friendly, personalised support from our experienced assessors
+                                </span>
+                            </li>
+
+                        </ul>
                     </div>
 
 
@@ -354,7 +385,7 @@
                                             </span>
                                             <select id="course" name="course" x-model="selectedCourse" required
                                                 class="block w-full appearance-none rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-10 pl-10 text-sm text-neutral-900 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
-                                                <option value="">Select a course</option>
+                                                <option value="" selected >Select a course</option>
                                                 @foreach ($courses as $course)
                                                     <option value="{{ $course['full_title'] }}">{{ $course['full_title'] }}
                                                     </option>
@@ -563,7 +594,8 @@
                     Don’t Miss Your Christmas Offer
                 </h2>
                 <p class="mt-3 text-sm sm:text-base text-brand-100 md:text-lg">
-                    Start the new year with a qualification. $999 per course, ending 31 December 2026, 12:00 AM (Sydney time).
+                    Start the new year with a qualification. $999 per course, ending 31 December 2026, 12:00 AM (Sydney
+                    time).
                 </p>
 
 
