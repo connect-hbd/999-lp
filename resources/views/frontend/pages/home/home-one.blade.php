@@ -626,28 +626,28 @@
             </div>
         </section>
 
-        {{-- ===================== CAREER PATHWAYS ===================== --}}
-        <section class="bg-neutral-50 py-12 sm:py-16">
-            <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 md:text-4xl">
-                    Where This Can Take You
-                </h2>
-                <p class="mt-3 text-base text-neutral-600 sm:text-lg">
-                    Aged care and disability support are in high demand across Australia.
-                </p>
+   {{-- ===================== CAREER PATHWAYS ===================== --}}
+<section class="bg-neutral-50 py-12 sm:py-16">
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 md:text-4xl">
+            Where This Can Take You
+        </h2>
+        <p class="mt-3 text-base text-neutral-600 sm:text-lg">
+            Aged care and disability support are in high demand across Australia.
+        </p>
 
-                <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
-                    @foreach ($careerPathways as $path)
-                        <span
-                            class="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-4 py-2.5 text-sm font-semibold text-neutral-800 shadow-2xs transition hover:border-brand-300 hover:shadow-sm sm:px-5">
-                            <iconify-icon icon="lucide:{{ $path['icon'] }}"
-                                class="text-base {{ $path['color'] }}"></iconify-icon>
-                            <span>{{ $path['label'] }}</span>
-                        </span>
-                    @endforeach
-                </div>
-            </div>
-        </section>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
+            @foreach ($careerPathways as $path)
+                <span
+                    class="inline-flex max-w-full items-center gap-2 rounded-full border border-neutral-300 bg-white px-3.5 py-2 text-left text-sm font-semibold text-neutral-800 shadow-2xs transition hover:border-brand-300 hover:shadow-sm sm:px-5 sm:py-2.5">
+                    <iconify-icon icon="lucide:{{ $path['icon'] }}"
+                        class="shrink-0 text-base {{ $path['color'] }}"></iconify-icon>
+                    <span class="min-w-0 break-words leading-snug">{{ $path['label'] }}</span>
+                </span>
+            @endforeach
+        </div>
+    </div>
+</section>
 
         {{-- ===================== FINAL CTA ===================== --}}
         <section
