@@ -12,36 +12,67 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Throwable;
+use Illuminate\View\View;
+
+use Illuminate\Http\RedirectResponse;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
 
 class CheckEligibilityController extends Controller
 {
-    public function index()
+     public function export(Request $request): StreamedResponse
     {
-        $industries = json_decode(
-            File::get(resource_path('data/categories.json')),
-            true
-        );
+        $request->user()->can('eligibility.list') || abort(403);
 
-        $courses = json_decode(
-            File::get(resource_path('data/courses.json')),
-            true
-        );
+        $validated = $request->validate([
+            'contact_ids' => ['sometimes', 'array'],
+            'contact_ids.*' => ['integer', 'distinct', 'exists:contacts,id'],
+        ]);
 
-        $coursesByIndustry = collect($industries)
-            ->mapWithKeys(fn (array $industry) => [
-                (string) $industry['id'] => collect($courses)
-                    ->where('category_slug', $industry['slug'])
-                    ->map(fn (array $course) => [
-                        'code' => $course['code'],
-                        'name' => $course['name'],
-                    ])
-                    ->values(),
-            ]);
+        $query = EligibilityApplication::query()->select(['id', 'first_name', 'last_name', 'email', 'phone', 'industry', 'qualification', 'experience_years', 'experience_location', 'has_formal_qualification', 'state'])->orderBy('id');
 
-        return view(
-            'frontend.pages.check-eligibility.index',
-            compact('industries', 'coursesByIndustry')
-        );
+        if (!empty($validated['contact_ids'])) {
+            $query->whereIn('id', $validated['contact_ids']);
+        }
+
+        return response()->streamDownload(function () use ($query) {
+            $output = fopen('php://output', 'w');
+            fwrite($output, "\xEF\xBB\xBF");
+            fputcsv($output, ['ID', 'First Name', 'Last Name', 'Email', 'Phone', 'Industry', 'Qualification', 'Experience Years', 'Experience Location', 'Has Formal Qualification', 'State']);
+
+            $query->chunk(500, function ($contacts) use ($output) {
+                foreach ($contacts as $contact) {
+                    fputcsv($output, [$contact->id, $contact->first_name, $contact->last_name, $contact->email, $contact->phone, $contact->industry, $contact->qualification, $contact->experience_years, $contact->experience_location, $contact->has_formal_qualification, $contact->state]);
+                }
+            });
+
+            fclose($output);
+        }, 'contacts-' . now()->format('Y-m-d-His') . '.csv', [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+   public function index(Request $request): View
+    {
+         $request->user()->can('eligibility.list') || abort(403);
+         
+         $eligibilityApplications = EligibilityApplication::query()
+            ->select([
+                'id',
+                'first_name',
+                'last_name',
+                'email',
+                'phone',
+                'industry',
+                'qualification',
+                'experience_years',
+                'experience_location',
+                'has_formal_qualification',
+                'state',
+            ])
+            ->orderByDesc('id')
+            ->get();
+
+        return view('backend.pages.check-eligibility.index', compact('eligibilityApplications'));
     }
 
     public function submit(Request $request): JsonResponse

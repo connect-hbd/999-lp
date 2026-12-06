@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\RolePermissionController;
 use App\Http\Controllers\Admin\SubscriberController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Frontend\CheckEligibilityController;
 use App\Http\Controllers\Frontend\ContactController;
 use App\SEO\Controllers\SeoController;
 use Illuminate\Support\Facades\Route;
@@ -49,8 +50,10 @@ Route::prefix('{role}')
         Route::resource('users', UserController::class);
        
        
-        Route::post('contacts/export', [ContactController::class, 'export'])->name('contacts.export');
+        Route::post('contacts/export', [ContactController::class, 'export'])->name('contacts.export');       
         Route::resource('contacts', ContactController::class);
+         Route::post('eligibility/export', [CheckEligibilityController::class, 'export'])->name('eligibility.export');
+        Route::resource('eligibility', CheckEligibilityController::class);
         Route::resource('subscribers', SubscriberController::class);
         Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');

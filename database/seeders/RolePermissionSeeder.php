@@ -67,28 +67,7 @@ class RolePermissionSeeder extends Seeder
             'seo.delete',
             'seo.manage',
 
-            // University permissions
-            'university.list',
-            'university.create',
-            'university.view',
-            'university.status.change',
-            'university.edit',
-            'university.delete',
-            'university.manage',
-
-            // Campus permissions
-            'campus.list',
-            'campus.create',
-            'campus.view',
-            'campus.edit',
-            'campus.delete',
-
-            // Provider permissions
-            'provider.list',
-            'provider.create',
-            'provider.view',
-            'provider.edit',
-            'provider.delete',
+         
 
          // course-categories
             'course-categories.list',
@@ -107,57 +86,22 @@ class RolePermissionSeeder extends Seeder
             'course.edit',
             'course.delete',
             'course.status.change',
-
-            // Course Intake permissions
-            'course-intakes.list',
-            'course-intakes.index',
-            'course-intakes.create',
-            'course-intakes.show',
-            'course-intakes.edit',
-            'course-intakes.delete',
-            'course-intakes.status.change',
-            'course-intakes.manage',
-
-            // Scholarship permissions
-            'scholarships.list',
-            'scholarships.create',
-            'scholarships.view',
-            'scholarships.edit',
-            'scholarships.delete',
-            'scholarships.status.change',
-            'scholarships.manage',
-
+       
+           
             //contact
             'contact.list',
             'contact.view',
             'contact.delete',
 
+            //eligibility
+            'eligibility.list',
+            'eligibility.view',
+            'eligibility.delete',
+
             //subscriber
             'subscriber.list',
             'subscriber.view',
             'subscriber.delete',
-
-            //counsellors
-            'counsellors.list',
-            'counsellors.view',
-            'counsellors.create',
-            'counsellors.edit',
-            'counsellors.delete',
-
-            //students
-            'student.list',
-            'student.view',
-            'student.delete',
-            'student.manage',
-
-            // bookings 
-            'bookings.list',
-            'bookings.view',
-            'bookings.update',                        
-            'bookings.delete',
-            'bookings.manage'
-
-
 
         ];
 

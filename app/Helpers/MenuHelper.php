@@ -60,14 +60,9 @@ class MenuHelper
                 'subItems' => [
                      [
                         'name' => 'Eligibility Leads',
-                        'route' => 'role.event-leads.index',
-                        'permission' => 'event-leads.list',
+                        'route' => 'role.eligibility.index',
+                        'permission' => 'eligibility.list',
                     ],
-                    // [
-                    //     'name' => 'Courses Leads',
-                    //     'route' => 'role.contacts.index',
-                    //     'permission' => 'contact.list',
-                    // ],
                      [
                         'name' => 'Enrollment Leads',
                         'route' => 'role.contacts.index',
