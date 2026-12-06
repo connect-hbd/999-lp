@@ -681,9 +681,7 @@
 
                         this.loading = true;
 
-                        const csrfToken = document.querySelector(
-                            'input[name="_token"]'
-                        )?.value;
+                        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
 
                         try {
                             const response = await fetch(
@@ -695,6 +693,7 @@
                                         'X-CSRF-TOKEN': csrfToken,
                                         'X-Requested-With': 'XMLHttpRequest'
                                     },
+                                    credentials: 'same-origin',
                                     body: JSON.stringify(this.formData)
                                 }
                             );
