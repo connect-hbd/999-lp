@@ -172,7 +172,7 @@ class CheckEligibilityController extends Controller
                 ($application->has_formal_qualification ? 'Yes' : 'No'),
                 function ($message) {
                     $message
-                        ->to('mannan.hbdservices@gmail.com')
+                        ->to('sadman@liacollege.edu.au')
                         ->subject(
                             'New Eligibility Application - 999 lia College'
                         );
