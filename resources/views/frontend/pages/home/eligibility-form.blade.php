@@ -1,5 +1,14 @@
     @php
-        $industries = json_decode(file_get_contents(resource_path('data/industries.json')), true);
+        $industries = json_decode(file_get_contents(resource_path('data/industries.json')), true) ?? [];
+        $qualifications = json_decode(file_get_contents(resource_path('data/qualifications.json')), true) ?? [];
+        $coursesByIndustry = collect($industries)->mapWithKeys(fn ($industry) => [
+            $industry['slug'] => collect($qualifications)
+                ->where('category_slug', $industry['slug'])
+                ->map(fn ($qualification) => [
+                    'code' => $qualification['code'],
+                    'name' => $qualification['name'],
+                ])->values()->all(),
+        ])->all();
 
     @endphp
 

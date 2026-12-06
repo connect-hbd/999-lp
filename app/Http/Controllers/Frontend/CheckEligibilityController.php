@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Throwable;
 
 class CheckEligibilityController extends Controller
@@ -45,14 +46,19 @@ class CheckEligibilityController extends Controller
 
     public function submit(Request $request): JsonResponse
     {
+        $industries = json_decode(File::get(resource_path('data/industries.json')), true) ?? [];
+        $courses = json_decode(File::get(resource_path('data/qualifications.json')), true) ?? [];
+        $industrySlugs = collect($industries)->pluck('slug')->all();
+        $qualificationCodes = collect($courses)->pluck('code')->all();
+
         $validator = Validator::make($request->all(), [
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['required', 'string', 'max:30'],
 
-            'industry' => ['required', 'string', 'max:255'],
-            'qualification' => ['required', 'string', 'max:255'],
+            'industry' => ['required', 'string', Rule::in($industrySlugs)],
+            'qualification' => ['required', 'string', Rule::in($qualificationCodes)],
             'experience_years' => [
                 'required',
                 'integer',
@@ -77,22 +83,19 @@ class CheckEligibilityController extends Controller
         }
 
         $data = $validator->validated();
-
-        $industries = json_decode(
-            File::get(resource_path('data/categories.json')),
-            true
+        $industry = collect($industries)->firstWhere('slug', $data['industry']);
+        $course = collect($courses)->first(fn ($course) =>
+            $course['code'] === $data['qualification'] && $course['category_slug'] === $data['industry']
         );
-        $courses = json_decode(
-            File::get(resource_path('data/courses.json')),
-            true
-        );
-
-        $industry = collect($industries)->firstWhere('id', (int) $data['industry']);
-        $course = collect($courses)->firstWhere('name', $data['qualification']);
+        if (! $course) {
+            return response()->json([
+                'success' => false,
+                'message' => 'The selected qualification does not belong to that industry.',
+                'errors' => ['qualification' => ['Please select a qualification for the chosen industry.']],
+            ], 422);
+        }
         $industryName = $industry['name'] ?? $data['industry'];
-        $qualificationName = $course
-            ? "{$course['code']} {$course['name']}"
-            : $data['qualification'];
+        $qualificationName = "{$course['code']} {$course['name']}";
 
         /*
         |--------------------------------------------------------------------------
