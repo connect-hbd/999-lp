@@ -140,6 +140,16 @@
                                 <div class="text-sm text-neutral-700 dark:text-neutral-300"
                                     x-text="row.qualification || '-'">
                                 </div>
+
+                                <span
+                                    class="mt-1 inline-flex rounded-md px-2 py-1 text-xs"
+                                    :class="row.has_formal_qualification
+                                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
+                                        : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400'"
+                                    x-text="row.has_formal_qualification
+                                        ? 'Formal qualification'
+                                        : 'No formal qualification'">
+                                </span>
                             </td>
 
                             {{-- Experience --}}
