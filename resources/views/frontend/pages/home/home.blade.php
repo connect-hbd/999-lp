@@ -430,7 +430,7 @@
                                                 </span>
                                                 <input id="phone" name="phone" type="tel" inputmode="numeric"
                                                     value="{{ old('phone') }}" required autocomplete="tel"
-                                                    placeholder="+0468 xxx xxx"
+                                                    placeholder="0468 xxx xxx"
                                                     class="block w-full rounded-xl border border-neutral-300 bg-neutral-25 py-2.5 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none" />
                                             </div>
                                         </div>

@@ -174,7 +174,7 @@ class CheckEligibilityController extends Controller
                     $message
                         ->to('sadman@liacollege.edu.au')
                         ->subject(
-                            'New Eligibility Application - 999 lia College'
+                            'New Eligibility Submission - 999 lia College'
                         );
                 }
             );
