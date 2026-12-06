@@ -49,7 +49,7 @@ class CheckEligibilityController extends Controller
         $industries = json_decode(File::get(resource_path('data/industries.json')), true) ?? [];
         $courses = json_decode(File::get(resource_path('data/qualifications.json')), true) ?? [];
         $industrySlugs = collect($industries)->pluck('slug')->all();
-        $qualificationCodes = collect($courses)->pluck('code')->all();
+        $qualificationNames = collect($courses)->pluck('name')->all();
 
         $validator = Validator::make($request->all(), [
             'first_name' => ['required', 'string', 'max:255'],
@@ -58,7 +58,7 @@ class CheckEligibilityController extends Controller
             'phone' => ['required', 'string', 'max:30'],
 
             'industry' => ['required', 'string', Rule::in($industrySlugs)],
-            'qualification' => ['required', 'string', Rule::in($qualificationCodes)],
+            'qualification' => ['required', 'string', Rule::in($qualificationNames)],
             'experience_years' => [
                 'required',
                 'integer',
@@ -85,7 +85,7 @@ class CheckEligibilityController extends Controller
         $data = $validator->validated();
         $industry = collect($industries)->firstWhere('slug', $data['industry']);
         $course = collect($courses)->first(fn ($course) =>
-            $course['code'] === $data['qualification'] && $course['category_slug'] === $data['industry']
+            $course['name'] === $data['qualification'] && $course['category_slug'] === $data['industry']
         );
         if (! $course) {
             return response()->json([
@@ -95,7 +95,7 @@ class CheckEligibilityController extends Controller
             ], 422);
         }
         $industryName = $industry['name'] ?? $data['industry'];
-        $qualificationName = "{$course['code']} {$course['name']}";
+        $qualificationName = $course['name'];
 
         /*
         |--------------------------------------------------------------------------
@@ -110,7 +110,7 @@ class CheckEligibilityController extends Controller
             'phone' => $data['phone'],
 
             'industry' => $data['industry'],
-            'qualification' => $data['qualification'],
+            'qualification' => $qualificationName,
             'experience_years' => $data['experience_years'],
             'has_formal_qualification' => $data['has_formal_qualification'],
             'state' => $data['state'],

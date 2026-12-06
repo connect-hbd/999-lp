@@ -177,7 +177,7 @@
                                 </option>
 
                                 <template x-for="course in availableCourses" :key="course.code">
-                                    <option :value="course.code" x-text="`${course.code} - ${course.name}`"></option>
+                                    <option :value="course.name" x-text="`${course.name}`"></option>
                                 </template>
                             </select>
                         </div>
@@ -328,7 +328,7 @@
         <div x-cloak x-show="successModal" x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
             class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-md"
-            role="dialog" aria-modal="true" aria-labelledby="success-title" @keydown.escape.window="returnToStart()">
+            role="dialog" aria-modal="true" aria-labelledby="success-title" @keydown.escape.window="closeFormModal()">
 
             <div x-show="successModal" x-transition:enter="transition ease-out duration-300"
                 x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
@@ -355,9 +355,9 @@
                     Returning to the first step shortly…
                 </p>
 
-                <button type="button" @click="returnToStart()"
+                <button type="button" @click="closeFormModal()"
                     class="mt-6 w-full rounded-2xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition-all duration-200 hover:bg-brand-700">
-                    Start a new check
+                    Close
                 </button>
             </div>
         </div>
@@ -490,7 +490,9 @@
                             if (response.ok && data.success) {
                                 this.successMessage = data.message;
                                 this.successModal = true;
-                                window.setTimeout(() => this.resetForm(), 4000);
+                                window.setTimeout(() => {
+                                    if (this.successModal) this.closeFormModal();
+                                }, 4000);
                                 return;
                             }
 
@@ -521,6 +523,11 @@
 
                     returnToStart() {
                         this.resetForm();
+                    },
+
+                    closeFormModal() {
+                        this.resetForm();
+                        window.dispatchEvent(new CustomEvent('close-eligibility-modal'));
                     },
 
                     resetForm() {

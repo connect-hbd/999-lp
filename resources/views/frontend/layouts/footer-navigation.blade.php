@@ -15,6 +15,7 @@
     x-init="updateScroll()"
     @scroll.window.passive="updateScroll()"
     @open-eligibility-modal.window="eligibilityOpen = true"
+    @close-eligibility-modal.window="eligibilityOpen = false"
 >
     <!-- Sticky Bottom Bar (shown after scrolling past hero) -->
     <nav
