@@ -172,7 +172,7 @@
                                 </option>
 
                                 <template x-for="course in availableCourses" :key="course.code">
-                                    <option :value="course.name" x-text="`${course.name}`"></option>
+                                    <option :value="course.name" x-text="`${course.code} - ${course.name}`"></option>
                                 </template>
                             </select>
                         </div>
@@ -389,7 +389,7 @@
                     <!-- Terms Checkbox -->
                     <div class="pt-2">
                         <label
-                            class="group flex cursor-pointer items-start gap-3 transition-all duration-200 hover:bg-slate-100/50">
+                            class="group flex cursor-pointer items-start gap-3 transition-all">
                             <input type="checkbox" x-model="formData.terms_accepted"
                                 class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
                             <span class="text-xs leading-5 text-slate-600 group-hover:text-slate-900">
@@ -646,18 +646,19 @@
                         if (this.step === 2) {
                             required('industry', 'Please select an industry.');
                             required('qualification', 'Please select a qualification.');
+                            if (this.formData.has_formal_qualification === null) {
+                                this.errors.has_formal_qualification = ['Please choose Yes or No.'];
+                            }
+                        }
+
+                        if (this.step === 3) {
                             required('experience_years', 'Please enter your years of experience.');
+                            required('experience_location', 'Please select where you gained your work experience.');
 
                             if (this.formData.experience_years !== '' &&
                                 (!Number.isInteger(Number(this.formData.experience_years)) || Number(this.formData
                                     .experience_years) < 0 || Number(this.formData.experience_years) > 50)) {
                                 this.errors.experience_years = ['Enter a whole number between 0 and 50.'];
-                            }
-                        }
-
-                        if (this.step === 3) {
-                            if (this.formData.has_formal_qualification === null) {
-                                this.errors.has_formal_qualification = ['Please choose Yes or No.'];
                             }
                             required('state', 'Please select your state or territory.');
                             if (!this.formData.terms_accepted) {

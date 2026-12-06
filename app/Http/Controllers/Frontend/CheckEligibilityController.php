@@ -65,6 +65,7 @@ class CheckEligibilityController extends Controller
                 'min:0',
                 'max:50',
             ],
+            'experience_location' => ['required', 'string', Rule::in(['Australia', 'Overseas', 'Both'])],
 
             'has_formal_qualification' => [
                 'required',
@@ -112,6 +113,7 @@ class CheckEligibilityController extends Controller
             'industry' => $data['industry'],
             'qualification' => $qualificationName,
             'experience_years' => $data['experience_years'],
+            'experience_location' => $data['experience_location'],
             'has_formal_qualification' => $data['has_formal_qualification'],
             'state' => $data['state'],
             'terms_accepted' => $data['terms_accepted'],
@@ -132,6 +134,7 @@ class CheckEligibilityController extends Controller
                 "Industry: {$industryName}\n".
                 "Qualification: {$qualificationName}\n".
                 "Experience: {$application->experience_years} years\n".
+                "Experience Location: {$application->experience_location}\n".
                 "State: {$application->state}\n".
                 'Formal Qualification: '.
                 ($application->has_formal_qualification ? 'Yes' : 'No'),

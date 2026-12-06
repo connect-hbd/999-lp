@@ -17,6 +17,7 @@ class EligibilityApplication extends Model
         'industry',
         'qualification',
         'experience_years',
+        'experience_location',
         'has_formal_qualification',
         'state',
         'terms_accepted',
