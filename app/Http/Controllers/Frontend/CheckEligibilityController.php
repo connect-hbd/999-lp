@@ -25,14 +25,14 @@ class CheckEligibilityController extends Controller
         $request->user()->can('eligibility.list') || abort(403);
 
         $validated = $request->validate([
-            'contact_ids' => ['sometimes', 'array'],
-            'contact_ids.*' => ['integer', 'distinct', 'exists:contacts,id'],
+            'application_ids' => ['sometimes', 'array'],
+            'application_ids.*' => ['integer', 'distinct', 'exists:eligibility_applications,id'],
         ]);
 
         $query = EligibilityApplication::query()->select(['id', 'first_name', 'last_name', 'email', 'phone', 'industry', 'qualification', 'experience_years', 'experience_location', 'has_formal_qualification', 'state'])->orderBy('id');
 
-        if (!empty($validated['contact_ids'])) {
-            $query->whereIn('id', $validated['contact_ids']);
+        if (!empty($validated['application_ids'])) {
+            $query->whereIn('id', $validated['application_ids']);
         }
 
         return response()->streamDownload(function () use ($query) {
@@ -40,14 +40,14 @@ class CheckEligibilityController extends Controller
             fwrite($output, "\xEF\xBB\xBF");
             fputcsv($output, ['ID', 'First Name', 'Last Name', 'Email', 'Phone', 'Industry', 'Qualification', 'Experience Years', 'Experience Location', 'Has Formal Qualification', 'State']);
 
-            $query->chunk(500, function ($contacts) use ($output) {
-                foreach ($contacts as $contact) {
-                    fputcsv($output, [$contact->id, $contact->first_name, $contact->last_name, $contact->email, $contact->phone, $contact->industry, $contact->qualification, $contact->experience_years, $contact->experience_location, $contact->has_formal_qualification, $contact->state]);
+            $query->chunk(500, function ($applications) use ($output) {
+                foreach ($applications as $application) {
+                    fputcsv($output, [$application->id, $application->first_name, $application->last_name, $application->email, $application->phone, $application->industry, $application->qualification, $application->experience_years, $application->experience_location, $application->has_formal_qualification, $application->state]);
                 }
             });
 
             fclose($output);
-        }, 'contacts-' . now()->format('Y-m-d-His') . '.csv', [
+        }, 'eligibility-applications-' . now()->format('Y-m-d-His') . '.csv', [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
     }
@@ -70,7 +70,8 @@ class CheckEligibilityController extends Controller
                 'state',
             ])
             ->orderByDesc('id')
-            ->get();
+            ->paginate(25)
+            ->withQueryString();
 
         return view('backend.pages.check-eligibility.index', compact('eligibilityApplications'));
     }
