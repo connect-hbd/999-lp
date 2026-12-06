@@ -256,7 +256,7 @@
                             </p>
 
                         </div>
-                        <ul class="mt-5 sm:mt-6 flex flex-col items-center lg:items-start gap-2 sm:gap-3">
+                        {{-- <ul class="mt-5 sm:mt-6 flex flex-col items-center lg:items-start gap-2 sm:gap-3">
 
                             <li class="flex items-start gap-3 w-full max-w-md lg:max-w-none">
                                 <span
@@ -291,7 +291,85 @@
                                 </span>
                             </li>
 
-                        </ul>
+                        </ul> --}}
+                         <div class=" bg-white px-3 py-3.5 sm:px-6 mt-5 sm:mt-6 rounded-2xl">
+                <div class="flex flex-nowrap items-center justify-center gap-3 sm:gap-6">
+
+                    <!-- Google Rating -->
+                    <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+                        <span class="text-base font-extrabold tracking-tight text-[#182F5A] sm:text-xl">4.9/5</span>
+
+                        <div class="flex flex-col leading-none">
+                            <!-- 5 Stars (Lucide via Iconify) -->
+                            <div class="flex items-center gap-0.5 text-amber-400"
+                                aria-label="4.9 out of 5 stars on Google">
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5"></iconify-icon>
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5"></iconify-icon>
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5"></iconify-icon>
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5"></iconify-icon>
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5"></iconify-icon>
+                            </div>
+
+                            <!-- Google Wordmark -->
+                            <span class="mt-0.5 text-xs font-bold tracking-tight sm:text-sm">
+                                <span class="text-[#4285F4]">G</span><span class="text-[#EA4335]">o</span><span
+                                    class="text-[#FBBC05]">o</span><span class="text-[#4285F4]">g</span><span
+                                    class="text-[#34A853]">l</span><span class="text-[#EA4335]">e</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Vertical Divider -->
+                    <div class="h-7 w-px shrink-0 bg-slate-200 sm:h-8" aria-hidden="true"></div>
+
+                    <!-- Trustpilot Rating -->
+                    <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+                        <span class="text-base font-extrabold tracking-tight text-[#182F5A] sm:text-xl">4.7/5</span>
+
+                        <div class="flex flex-col leading-none">
+                            <!-- 5 Trustpilot Boxes (Lucide Star via Iconify) -->
+                            <div class="flex items-center gap-0.5" aria-label="4.7 out of 5 stars on Trustpilot">
+                                <span
+                                    class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#00B67A] text-white sm:h-4 sm:w-4">
+                                    <iconify-icon icon="lucide:star" class="h-2.5 w-2.5 fill-current"></iconify-icon>
+                                </span>
+                                <span
+                                    class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#00B67A] text-white sm:h-4 sm:w-4">
+                                    <iconify-icon icon="lucide:star" class="h-2.5 w-2.5 fill-current"></iconify-icon>
+                                </span>
+                                <span
+                                    class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#00B67A] text-white sm:h-4 sm:w-4">
+                                    <iconify-icon icon="lucide:star" class="h-2.5 w-2.5 fill-current"></iconify-icon>
+                                </span>
+                                <span
+                                    class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#00B67A] text-white sm:h-4 sm:w-4">
+                                    <iconify-icon icon="lucide:star" class="h-2.5 w-2.5 fill-current"></iconify-icon>
+                                </span>
+                                <span
+                                    class="relative inline-flex h-3.5 w-3.5 items-center justify-center overflow-hidden rounded-[2px] bg-slate-200 text-white sm:h-4 sm:w-4">
+                                    <span class="absolute inset-y-0 left-0 w-3/4 bg-[#00B67A]"></span>
+                                    <iconify-icon icon="lucide:star"
+                                        class="relative z-10 h-2.5 w-2.5 fill-current"></iconify-icon>
+                                </span>
+                            </div>
+
+                            <!-- Trustpilot Brand -->
+                            <span
+                                class="mt-0.5 inline-flex items-center gap-1 text-[11px] font-bold tracking-tight text-slate-800 sm:text-xs">
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current text-[#00B67A] sm:h-3.5 sm:w-3.5"></iconify-icon>
+                                <span>Trustpilot</span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
                     </div>
 
 

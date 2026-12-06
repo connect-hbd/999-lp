@@ -43,7 +43,7 @@
             <button
                 type="button"
                 @click="eligibilityOpen = true"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-brand-600/20 transition hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-500/25 sm:w-auto"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-success-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-success-600/20 transition hover:bg-success-700 focus:outline-none focus:ring-4 focus:ring-brand-500/25 sm:w-auto"
             >
                 <span>Check Your Eligibility in 30 Seconds!</span>
                 <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -1,14 +1,22 @@
     @php
         $industries = json_decode(file_get_contents(resource_path('data/industries.json')), true) ?? [];
         $qualifications = json_decode(file_get_contents(resource_path('data/qualifications.json')), true) ?? [];
-        $coursesByIndustry = collect($industries)->mapWithKeys(fn ($industry) => [
-            $industry['slug'] => collect($qualifications)
-                ->where('category_slug', $industry['slug'])
-                ->map(fn ($qualification) => [
-                    'code' => $qualification['code'],
-                    'name' => $qualification['name'],
-                ])->values()->all(),
-        ])->all();
+        $coursesByIndustry = collect($industries)
+            ->mapWithKeys(
+                fn($industry) => [
+                    $industry['slug'] => collect($qualifications)
+                        ->where('category_slug', $industry['slug'])
+                        ->map(
+                            fn($qualification) => [
+                                'code' => $qualification['code'],
+                                'name' => $qualification['name'],
+                            ],
+                        )
+                        ->values()
+                        ->all(),
+                ],
+            )
+            ->all();
 
     @endphp
 
@@ -18,26 +26,29 @@
         <div class="overflow-hidden rounded-3xl border border-slate-200/80 bg-white/90 shadow-xl backdrop-blur-md">
 
             <!-- Header -->
-            <div class="border-b border-slate-100 bg-slate-50/50 p-6 sm:p-8">
-                <div class="flex items-center justify-between gap-4">
+            <div class="border-b border-slate-100 bg-slate-50/50 py-4 px-4 sm:px-8">
+                <div class="flex items-center justify-center">
+                    <!-- Logo -->
+                    <a href="/" class="flex items-center shrink-0 group">
+                        <img src="{{ asset('images/logo.webp') }}" alt="999 Lia College"
+                            class="h-14 sm:h-15 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                            width="123" height="114">
+                    </a>
+                </div>
+                <div class="flex items-center gap-4">
                     <div>
-                        <span
-                            class="inline-flex items-center rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 ring-1 ring-inset ring-brand-700/10">
-                            Eligibility Assessment
-                        </span>
-                        <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                        <h2 class="mt-2 text-sm font-bold tracking-tight text-slate-900 sm:text-base">
                             Let's get started
                         </h2>
                     </div>
 
                     <div class="text-right">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step</span>
-                        <p class="text-lg font-bold text-slate-900" x-text="`${step} of 3`"></p>
+                        <p class="text-sm ms:text-base font-bold text-slate-900" x-text="`${step} of 3`"></p>
                     </div>
                 </div>
 
                 <!-- Progress Bar -->
-                <div class="mt-6">
+                <div class="mt-3">
                     <div class="grid grid-cols-3 gap-2">
                         <template x-for="number in 3" :key="number">
                             <div class="h-1.5 rounded-full transition-all duration-500 ease-out"
@@ -55,30 +66,16 @@
             </div>
 
             <!-- FORM CONTENT -->
-            <form class="p-6 sm:p-8" method="POST" action="{{ route('eligibility.submit') }}" @submit.prevent="submitForm">
+            <form class="py-4 px-4 sm:px-8" method="POST" action="{{ route('eligibility.submit') }}"
+                @submit.prevent="submitForm">
                 @csrf
 
-                <!-- Global Error Alert -->
-                <template x-if="formError">
-                    <div class="mb-6 flex gap-3 rounded-2xl border border-rose-200 bg-rose-50/80 p-4 text-sm text-rose-800 shadow-sm"
-                        role="alert">
-                        <svg class="h-5 w-5 shrink-0 text-rose-500" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 9v4m0 4h.01M10.3 3.9l-8 14A2 2 0 004 21h16a2 2 0 001.7-3.1l-8-14a2 2 0 00-3.4 0z" />
-                        </svg>
-                        <span x-text="formError" class="font-medium"></span>
-                    </div>
-                </template>
-
-                <!-- =================================================
-                                 STEP 1
-                            ================================================== -->
+                <!-- STEP 1-->
                 <div x-show="step === 1" x-cloak x-transition:enter="transition ease-out duration-300"
-                    x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-                    class="space-y-5">
+                    x-transition:enter-start="opacity-0 translate-y-2"
+                    x-transition:enter-end="opacity-100 translate-y-0" class="space-y-4">
 
-                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <!-- First Name -->
                         <div>
                             <label class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
@@ -134,12 +131,10 @@
 
                 </div>
 
-                <!-- =================================================
-                                 STEP 2
-                            ================================================== -->
+                <!--  STEP 2 -->
                 <div x-show="step === 2" x-cloak x-transition:enter="transition ease-out duration-300"
-                    x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-                    class="space-y-5">
+                    x-transition:enter-start="opacity-0 translate-y-2"
+                    x-transition:enter-end="opacity-100 translate-y-0" class="space-y-4">
 
                     <!-- Industry -->
                     <div>
@@ -148,7 +143,7 @@
                         </label>
                         <div class="relative">
                             <select x-model="formData.industry" @change="formData.qualification = ''"
-                                class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10">
+                                class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10">
                                 <option value="">Select Industry</option>
 
                                 @foreach ($industries as $industry)
@@ -171,7 +166,7 @@
                         </label>
                         <div class="relative">
                             <select x-model="formData.qualification" :disabled="!formData.industry"
-                                class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 disabled:cursor-not-allowed disabled:bg-slate-100">
+                                class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 disabled:cursor-not-allowed disabled:bg-slate-100">
                                 <option value="">
                                     Select Qualification
                                 </option>
@@ -189,51 +184,187 @@
                         </template>
                     </div>
 
-                    <!-- Experience Years -->
-                    <div>
-                        <label class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
-                            Years of relevant work experience? <span class="text-rose-500">*</span>
-                        </label>
-                        <input type="number" min="0" max="50" x-model.number="formData.experience_years"
-                            class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10"
-                            placeholder="3">
-                        <template x-if="errors.experience_years">
-                            <p class="mt-1.5 text-xs font-medium text-rose-500" x-text="errors.experience_years[0]"></p>
-                        </template>
-                    </div>
+                       
+                        <div>
+                            <label class="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-700">
+                                Do you have any formal qualifications? <span class="text-rose-500">*</span>
+                            </label>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <!-- Yes -->
+                                <label
+                                    class="group relative flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all duration-150"
+                                    :class="formData.has_formal_qualification === 1 ?
+                                        'border-brand-600 bg-brand-50/70 text-brand-900 ring-2 ring-brand-600/15' :
+                                        'border-slate-200 bg-slate-50/60 text-slate-700 hover:border-slate-300 hover:bg-white'">
+                                    <input type="radio" name="has_formal_qualification" :value="1"
+                                        x-model.number="formData.has_formal_qualification" class="sr-only">
+                                    <span class="flex items-center gap-2.5">
+                                        <iconify-icon icon="lucide:graduation-cap"
+                                            class="h-4 w-4 shrink-0 transition-colors"
+                                            :class="formData.has_formal_qualification === 1 ? 'text-brand-600' :
+                                                'text-slate-400 group-hover:text-slate-600'"></iconify-icon>
+                                        <span>Yes</span>
+                                    </span>
+
+                                    <span
+                                        class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-all"
+                                        :class="formData.has_formal_qualification === 1 ?
+                                            'border-brand-600 bg-brand-600 text-white' :
+                                            'border-slate-300 bg-white'">
+                                        <span x-show="formData.has_formal_qualification === 1"
+                                            class="h-1.5 w-1.5 rounded-full bg-white"></span>
+                                    </span>
+                                </label>
+
+                                <!-- No -->
+                                <label
+                                    class="group relative flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all duration-150"
+                                    :class="formData.has_formal_qualification === 0 ?
+                                        'border-brand-600 bg-brand-50/70 text-brand-900 ring-2 ring-brand-600/15' :
+                                        'border-slate-200 bg-slate-50/60 text-slate-700 hover:border-slate-300 hover:bg-white'">
+                                    <input type="radio" name="has_formal_qualification" :value="0"
+                                        x-model.number="formData.has_formal_qualification" class="sr-only">
+                                    <span class="flex items-center gap-2.5">
+                                        <iconify-icon icon="lucide:x-circle"
+                                            class="h-4 w-4 shrink-0 transition-colors"
+                                            :class="formData.has_formal_qualification === 0 ? 'text-brand-600' :
+                                                'text-slate-400 group-hover:text-slate-600'"></iconify-icon>
+                                        <span>No</span>
+                                    </span>
+
+                                    <span
+                                        class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-all"
+                                        :class="formData.has_formal_qualification === 0 ?
+                                            'border-brand-600 bg-brand-600 text-white' :
+                                            'border-slate-300 bg-white'">
+                                        <span x-show="formData.has_formal_qualification === 0"
+                                            class="h-1.5 w-1.5 rounded-full bg-white"></span>
+                                    </span>
+                                </label>
+                            </div>
+
+                            <template x-if="errors.has_formal_qualification">
+                                <p class="mt-1.5 text-xs font-medium text-rose-500"
+                                    x-text="errors.has_formal_qualification[0]"></p>
+                            </template>
+                        </div>
+
 
                 </div>
 
-                <!-- =================================================
-                                 STEP 3
-                            ================================================== -->
+                <!--  STEP 3 -->
                 <div x-show="step === 3" x-cloak x-transition:enter="transition ease-out duration-300"
-                    x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-                    class="space-y-5">
+                    x-transition:enter-start="opacity-0 translate-y-2"
+                    x-transition:enter-end="opacity-100 translate-y-0" class="space-y-4">
 
-                    <!-- Formal Qualification Radio Group -->
+                     <!-- Experience Years -->
+                        <div>
+                            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
+                                Years of relevant work experience? <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="number" min="0" max="50"
+                                x-model.number="formData.experience_years"
+                                class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10"
+                                placeholder="3">
+                            <template x-if="errors.experience_years">
+                                <p class="mt-1.5 text-xs font-medium text-rose-500"
+                                    x-text="errors.experience_years[0]">
+                                </p>
+                            </template>
+                        </div>
+
+                    <!-- Where is your work experience? -->
                     <div>
                         <label class="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-700">
-                            Do you have any formal qualifications? <span class="text-rose-500">*</span>
+                            Where is your work experience? <span class="text-rose-500">*</span>
                         </label>
-                        <div class="flex gap-4">
-                            <label class="flex items-center gap-2 text-sm text-slate-700">
-                                <input type="radio" :value="1"
-                                    x-model.number="formData.has_formal_qualification" class="h-4 w-4">
-                                <span>Yes</span>
+
+                        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                            <!-- Australia -->
+                            <label
+                                class="group relative flex cursor-pointer items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-all duration-150"
+                                :class="formData.experience_location === 'Australia' ?
+                                    'border-brand-600 bg-brand-50/70 text-brand-900 ring-2 ring-brand-600/15' :
+                                    'border-slate-200 bg-slate-50/60 text-slate-700 hover:border-slate-300 hover:bg-white'">
+                                <input type="radio" name="experience_location" value="Australia"
+                                    x-model="formData.experience_location" class="sr-only">
+                                <span class="flex items-center gap-2">
+                                    <iconify-icon icon="lucide:map-pin" class="h-4 w-4 shrink-0 transition-colors"
+                                        :class="formData.experience_location === 'Australia' ? 'text-brand-600' :
+                                            'text-slate-400 group-hover:text-slate-600'"></iconify-icon>
+                                    <span>Australia</span>
+                                </span>
+
+                                <span
+                                    class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-all"
+                                    :class="formData.experience_location === 'Australia' ?
+                                        'border-brand-600 bg-brand-600 text-white' :
+                                        'border-slate-300 bg-white'">
+                                    <span x-show="formData.experience_location === 'Australia'"
+                                        class="h-1.5 w-1.5 rounded-full bg-white"></span>
+                                </span>
                             </label>
 
-                            <label class="flex items-center gap-2 text-sm text-slate-700">
-                                <input type="radio" :value="0"
-                                    x-model.number="formData.has_formal_qualification" class="h-4 w-4">
-                                <span>No</span>
+                            <!-- Overseas -->
+                            <label
+                                class="group relative flex cursor-pointer items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-all duration-150"
+                                :class="formData.experience_location === 'Overseas' ?
+                                    'border-brand-600 bg-brand-50/70 text-brand-900 ring-2 ring-brand-600/15' :
+                                    'border-slate-200 bg-slate-50/60 text-slate-700 hover:border-slate-300 hover:bg-white'">
+                                <input type="radio" name="experience_location" value="Overseas"
+                                    x-model="formData.experience_location" class="sr-only">
+                                <span class="flex items-center gap-2">
+                                    <iconify-icon icon="lucide:globe" class="h-4 w-4 shrink-0 transition-colors"
+                                        :class="formData.experience_location === 'Overseas' ? 'text-brand-600' :
+                                            'text-slate-400 group-hover:text-slate-600'"></iconify-icon>
+                                    <span>Overseas</span>
+                                </span>
+
+                                <span
+                                    class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-all"
+                                    :class="formData.experience_location === 'Overseas' ?
+                                        'border-brand-600 bg-brand-600 text-white' :
+                                        'border-slate-300 bg-white'">
+                                    <span x-show="formData.experience_location === 'Overseas'"
+                                        class="h-1.5 w-1.5 rounded-full bg-white"></span>
+                                </span>
+                            </label>
+
+                            <!-- Both -->
+                            <label
+                                class="group relative flex cursor-pointer items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-all duration-150"
+                                :class="formData.experience_location === 'Both' ?
+                                    'border-brand-600 bg-brand-50/70 text-brand-900 ring-2 ring-brand-600/15' :
+                                    'border-slate-200 bg-slate-50/60 text-slate-700 hover:border-slate-300 hover:bg-white'">
+                                <input type="radio" name="experience_location" value="Both"
+                                    x-model="formData.experience_location" class="sr-only">
+                                <span class="flex items-center gap-2">
+                                    <iconify-icon icon="lucide:layers" class="h-4 w-4 shrink-0 transition-colors"
+                                        :class="formData.experience_location === 'Both' ? 'text-brand-600' :
+                                            'text-slate-400 group-hover:text-slate-600'"></iconify-icon>
+                                    <span>Both</span>
+                                </span>
+
+                                <span
+                                    class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-all"
+                                    :class="formData.experience_location === 'Both' ?
+                                        'border-brand-600 bg-brand-600 text-white' :
+                                        'border-slate-300 bg-white'">
+                                    <span x-show="formData.experience_location === 'Both'"
+                                        class="h-1.5 w-1.5 rounded-full bg-white"></span>
+                                </span>
                             </label>
                         </div>
-                        <template x-if="errors.has_formal_qualification">
+
+                        <template x-if="errors.experience_location">
                             <p class="mt-1.5 text-xs font-medium text-rose-500"
-                                x-text="errors.has_formal_qualification[0]"></p>
+                                x-text="errors.experience_location[0]"></p>
                         </template>
                     </div>
+
+                    <!-- Do you have any formal qualifications? -->
+
 
                     <!-- State -->
                     <div>
@@ -242,7 +373,7 @@
                         </label>
                         <div class="relative">
                             <select x-model="formData.state"
-                                class="w-full appearance-none rounded-2xl border border-slate-200 bg-slate-50/50 px-4 py-3 pr-10 text-sm font-medium text-slate-900 outline-none transition-all duration-200 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10">
+                                class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm pr-10 font-medium text-slate-900 outline-none transition-all duration-200 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10">
                                 <option value="">Select State</option>
                                 @foreach (\App\Models\EligibilityApplication::STATES as $code => $stateName)
                                     <option value="{{ $code }}">{{ $stateName }}</option>
@@ -258,7 +389,7 @@
                     <!-- Terms Checkbox -->
                     <div class="pt-2">
                         <label
-                            class="group flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 transition-all duration-200 hover:bg-slate-100/50">
+                            class="group flex cursor-pointer items-start gap-3 transition-all duration-200 hover:bg-slate-100/50">
                             <input type="checkbox" x-model="formData.terms_accepted"
                                 class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
                             <span class="text-xs leading-5 text-slate-600 group-hover:text-slate-900">
@@ -273,16 +404,15 @@
 
                 </div>
 
-                <!-- =================================================
-                                 ACTIONS
-                            ================================================== -->
-                <div class="mt-8 flex items-center justify-between border-t border-slate-100 pt-6">
+                <!-- ACTIONS -->
+                <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
 
                     <!-- Back Button -->
                     <button type="button" x-show="step > 1" x-cloak @click="previousStep()"
                         class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 transition-all duration-200 hover:bg-slate-100 hover:text-slate-900">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 19l-7-7 7-7" />
                         </svg>
                         <span>Back</span>
                     </button>
@@ -291,7 +421,7 @@
 
                     <!-- Next / Submit Button -->
                     <button type="button" :disabled="loading" @click="step < 3 ? nextStep() : submitForm()"
-                        class="ml-auto inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition-all duration-200 hover:bg-brand-700 hover:shadow-brand-600/35 focus:outline-none focus:ring-4 focus:ring-brand-500/20 disabled:cursor-not-allowed disabled:opacity-50">
+                        class="ml-auto inline-flex items-center gap-2 rounded-2xl bg-secondary-600 px-6 py-3 text-sm font-bold text-black shadow-lg shadow-secondary-600/25 transition-all duration-200 hover:bg-secondary-700 hover:shadow-secondary-600/35 focus:outline-none focus:ring-4 focus:ring-secondary-500/20 disabled:cursor-not-allowed disabled:opacity-50">
 
                         <!-- Spinner -->
                         <svg x-show="loading" class="h-4 w-4 animate-spin text-white" fill="none"
@@ -303,7 +433,8 @@
                             </path>
                         </svg>
 
-                        <span x-text="loading ? 'Processing...' : (step === 3 ? 'Submit Assessment' : 'Next Step')"></span>
+                        <span
+                            x-text="loading ? 'Processing...' : (step === 3 ? 'Submit Assessment' : 'Next Step')"></span>
 
                         <!-- Next Arrow -->
                         <svg x-show="!loading && step < 3" class="h-4 w-4" fill="none" stroke="currentColor"
@@ -315,20 +446,103 @@
                         <!-- Submit Check Icon -->
                         <svg x-show="!loading && step === 3" class="h-4 w-4" fill="none" stroke="currentColor"
                             viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 13l4 4L19 7" />
                         </svg>
                     </button>
 
                 </div>
 
             </form>
+
+
+            <!-- Modal Trust Footer -->
+            <div class="border-t border-slate-100 bg-slate-50/70 px-3 py-3.5 sm:px-6">
+                <div class="flex flex-nowrap items-center justify-center gap-3 sm:gap-6">
+
+                    <!-- Google Rating -->
+                    <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+                        <span class="text-base font-extrabold tracking-tight text-[#182F5A] sm:text-xl">4.9/5</span>
+
+                        <div class="flex flex-col leading-none">
+                            <!-- 5 Stars (Lucide via Iconify) -->
+                            <div class="flex items-center gap-0.5 text-amber-400"
+                                aria-label="4.9 out of 5 stars on Google">
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5"></iconify-icon>
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5"></iconify-icon>
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5"></iconify-icon>
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5"></iconify-icon>
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5"></iconify-icon>
+                            </div>
+
+                            <!-- Google Wordmark -->
+                            <span class="mt-0.5 text-xs font-bold tracking-tight sm:text-sm">
+                                <span class="text-[#4285F4]">G</span><span class="text-[#EA4335]">o</span><span
+                                    class="text-[#FBBC05]">o</span><span class="text-[#4285F4]">g</span><span
+                                    class="text-[#34A853]">l</span><span class="text-[#EA4335]">e</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Vertical Divider -->
+                    <div class="h-7 w-px shrink-0 bg-slate-200 sm:h-8" aria-hidden="true"></div>
+
+                    <!-- Trustpilot Rating -->
+                    <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+                        <span class="text-base font-extrabold tracking-tight text-[#182F5A] sm:text-xl">4.7/5</span>
+
+                        <div class="flex flex-col leading-none">
+                            <!-- 5 Trustpilot Boxes (Lucide Star via Iconify) -->
+                            <div class="flex items-center gap-0.5" aria-label="4.7 out of 5 stars on Trustpilot">
+                                <span
+                                    class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#00B67A] text-white sm:h-4 sm:w-4">
+                                    <iconify-icon icon="lucide:star" class="h-2.5 w-2.5 fill-current"></iconify-icon>
+                                </span>
+                                <span
+                                    class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#00B67A] text-white sm:h-4 sm:w-4">
+                                    <iconify-icon icon="lucide:star" class="h-2.5 w-2.5 fill-current"></iconify-icon>
+                                </span>
+                                <span
+                                    class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#00B67A] text-white sm:h-4 sm:w-4">
+                                    <iconify-icon icon="lucide:star" class="h-2.5 w-2.5 fill-current"></iconify-icon>
+                                </span>
+                                <span
+                                    class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#00B67A] text-white sm:h-4 sm:w-4">
+                                    <iconify-icon icon="lucide:star" class="h-2.5 w-2.5 fill-current"></iconify-icon>
+                                </span>
+                                <span
+                                    class="relative inline-flex h-3.5 w-3.5 items-center justify-center overflow-hidden rounded-[2px] bg-slate-200 text-white sm:h-4 sm:w-4">
+                                    <span class="absolute inset-y-0 left-0 w-3/4 bg-[#00B67A]"></span>
+                                    <iconify-icon icon="lucide:star"
+                                        class="relative z-10 h-2.5 w-2.5 fill-current"></iconify-icon>
+                                </span>
+                            </div>
+
+                            <!-- Trustpilot Brand -->
+                            <span
+                                class="mt-0.5 inline-flex items-center gap-1 text-[11px] font-bold tracking-tight text-slate-800 sm:text-xs">
+                                <iconify-icon icon="lucide:star"
+                                    class="h-3 w-3 fill-current text-[#00B67A] sm:h-3.5 sm:w-3.5"></iconify-icon>
+                                <span>Trustpilot</span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
         </div>
 
         <!-- SUCCESS MODAL -->
         <div x-cloak x-show="successModal" x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
             class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-md"
-            role="dialog" aria-modal="true" aria-labelledby="success-title" @keydown.escape.window="closeFormModal()">
+            role="dialog" aria-modal="true" aria-labelledby="success-title"
+            @keydown.escape.window="closeFormModal()">
 
             <div x-show="successModal" x-transition:enter="transition ease-out duration-300"
                 x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
@@ -555,4 +769,3 @@
             }
         </script>
     </div>
-
