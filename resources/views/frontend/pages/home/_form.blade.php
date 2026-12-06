@@ -43,7 +43,7 @@
                     </label>
 
                     <input type="tel" inputmode="numeric" id="offer_phone" name="phone" value="{{ old('phone') }}" autocomplete="tel"
-                        placeholder="0468 092 898" required
+                        placeholder="+0468 xxx xxx" required
                         class="w-full rounded-xl border border-neutral-300 bg-neutral-25 px-4 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 transition focus-visible:border-brand-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/15">
 
                     @error('phone')

@@ -13,19 +13,8 @@ class FrontendController extends Controller
 
     public function homePage()
     {
-          $categories = json_decode(
-            File::get(resource_path('data/categories.json')),
-            true
-        );
-
-      $courses = collect(json_decode(
-    File::get(resource_path('data/courses.json')),
-    true
-))->where('demand', 'High')->values()->all();
-
-        // return $courses;
-
-        return view('frontend.pages.home.home', compact('categories', 'courses'));
+      
+        return view('frontend.pages.home.home');
     }
 
   

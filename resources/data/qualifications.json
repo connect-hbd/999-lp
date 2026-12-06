@@ -1,0 +1,35 @@
+[
+ {
+    "id": 1,
+    "code": "CHC33021",
+    "category_slug": "ageing-support",
+    "category_name": "Ageing Support",
+    "level": "Certificate III",
+    "name": "Certificate III in Carpentry",
+    "slug": "chc33021-certificate-iii-in-carpentry",
+    "image": "/industry/ageing-support/CHC33021.jpg"
+},
+{
+    "id": 2,
+    "code": "CHC43015",
+    "category_slug": "ageing-support",
+    "category_name": "Ageing Support",
+    "level": "Diploma",
+    "name": "Diploma of Building and Construction",
+    "slug": "chc43015-diploma-of-building-and-construction-building",
+    "image": "/industry/ageing-support/CHC43015.jpg"
+
+},
+{
+    "id": 3,
+    "code": "CHC52025",
+    "category_slug": "community-care",
+    "category_name": "Community Care",
+    "level": "Certificate IV",
+    "name": "Certificate IV in Community Care",
+    "slug": "chc52025-certificate-iv-in-community-care",
+    "image": "/industry/community-care/CHC52025.jpg"
+    
+}
+
+]
